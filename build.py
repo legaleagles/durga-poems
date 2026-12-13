@@ -7,7 +7,7 @@ NAME = "Durga Sankar Pedagopu"
 SHORT = "Durga Pedagopu"
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-13"
-SAMEAS = []  # add profile links here, e.g. "https://www.linkedin.com/in/..."
+SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
 E = html.escape
 
 
@@ -76,7 +76,7 @@ def crumbs(items):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 
-FOOT = f"""<footer><a class="fname" href="{{up}}about.html">{NAME}</a><br>© 2026 · All poems are his original work.<br>Share them freely — with his name.</footer>"""
+FOOT = f"""<footer><a class="fname" href="{{up}}about.html">{NAME}</a><br><span class="soc"><a href="https://www.linkedin.com/in/durgapedagopu-pmp" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://www.instagram.com/durgapedagopu/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.threads.com/@durgapedagopu" rel="me noopener" target="_blank">Threads</a></span><br>© 2026 · All poems are his original work.<br>Share them freely — with his name.</footer>"""
 
 NIB_SMALL = '<svg class="nib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 2h18v6l-4 12l-5 10l-5-10l-4-12z" fill="currentColor"/><path d="M12 29V15" stroke="var(--bg)" stroke-width="1.4"/><circle cx="12" cy="13" r="2.2" fill="var(--bg)"/></svg>'
 
@@ -199,7 +199,10 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
             0, "website") + f"""<body class="home">
 <svg id="river" aria-hidden="true"><defs><clipPath id="flow"><rect id="flowRect" x="0" y="0" width="0" height="0"/></clipPath></defs>
 <g clip-path="url(#flow)"><path id="rv" fill="var(--pen)"/><path id="sh1" class="shine"/><path id="sh2" class="shine s2"/></g>
-<g id="deco"></g></svg>
+<g id="deco"></g>
+<g id="boat"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="2.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" additive="sum" values="-3;3;-3" dur="3.6s" repeatCount="indefinite"/>
+<path class="d" fill="var(--card)" d="M-30 -4 L-16 10 L16 10 L30 -4 L11 -4 L0 -27 L-11 -4 Z"/><path class="d" d="M-11 -4 L0 10 L11 -4 M-5 -16 h10" opacity=".8"/></g>
+<path class="d" d="M-40 14 q7 -4 14 0 M26 14 q7 -4 14 0" opacity=".6"><animate attributeName="opacity" values=".6;.15;.6" dur="2.8s" repeatCount="indefinite"/></path></g></svg>
 <style>
 #river{{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}}
 #rv{{opacity:.9}}
@@ -240,15 +243,17 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 .feat{{position:relative;z-index:1;max-width:560px;margin:26px auto 0;padding:26px 22px;text-align:center;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 28px rgb(0 0 0/.07)}}
 .feat q{{display:block;font-style:italic;font-size:clamp(22px,5.8vw,29px);line-height:1.35;color:var(--pen);quotes:none}}
 .feat a{{display:inline-block;margin-top:12px;font-size:16px}}
+.hint{{margin:14px 0 0;color:var(--muted);font-style:italic;font-size:16px}}
 </style>
 <section class="feat" aria-label="A line from Naivedyam">
 <q>We could not offer You a single thing<br>You gave us<br>in its purest form.</q>
 <a href="poems/naivedyam.html">Read “Naivedyam”</a>
+<p class="hint">Scroll down and follow the paper boat — it stops at every poem.</p>
 </section>
 
 <style>
-.journey{{position:relative;z-index:1;list-style:none;margin:0 auto;padding:130px 18px 40px;max-width:760px}}
-.stop{{margin:0 0 150px}}
+.journey{{position:relative;z-index:1;list-style:none;margin:0 auto;padding:210px 18px 40px;max-width:760px}}
+.stop{{margin:0 0 210px}}
 .stop:last-child{{margin-bottom:0}}
 .card{{display:block;max-width:520px;padding:20px 22px 22px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:0 6px 26px rgb(0 0 0/.08);transform:rotate(-.7deg);transition:transform .3s ease,box-shadow .3s ease}}
 .stop:nth-child(even) .card{{margin-left:auto;transform:rotate(.6deg)}}
@@ -263,13 +268,12 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 .card:hover h3{{color:var(--pen)}}
 .intro{{position:relative;z-index:1;text-align:center;color:var(--muted);font-style:italic;margin:130px 20px -70px;font-size:17px}}
 </style>
-<p class="intro halo">Follow the ink. Each poem waits along the river.</p>
 <main>
 <ol class="journey" id="journey">
 {cards}</ol>
 
 <style>
-.about{{position:relative;z-index:1;max-width:560px;margin:150px auto 0;padding:24px 24px 10px;background:var(--card);border:1px solid var(--line)}}
+.about{{position:relative;z-index:1;max-width:560px;margin:170px auto 0;padding:24px 24px 10px;background:var(--card);border:1px solid var(--line)}}
 .about h2{{font-size:30px}}
 .about p{{margin:12px 0 14px}}
 </style>
@@ -280,57 +284,7 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 </section>
 </main>
 {FOOT.replace('{up}', '')}
-<script>{{
-const svg=document.getElementById('river'),rv=document.getElementById('rv'),s1=document.getElementById('sh1'),s2=document.getElementById('sh2'),deco=document.getElementById('deco'),fr=document.getElementById('flowRect');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,y0,x0,endY,maxW,amp,reveal=0,target=0,items=[];
-const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-function t(y){{return cl((y-y0)/(endY-y0),0,1)}}
-function cx(y){{const k=t(y);const base=x0+(W*0.8-x0)*(k-Math.sin(2*Math.PI*k)/(2*Math.PI));return base+amp*Math.min(1,k*5)*Math.sin(k*Math.PI*7)}}
-function wd(y){{const k=t(y);return 2.5+maxW*(1-Math.pow(1-k,2.3))}}
-const D={{
-boat:(x,y)=>`<g transform="translate(${{x}} ${{y}})"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="3.4s" repeatCount="indefinite"/><path class="d" fill="var(--card)" d="M-28 -4 L-15 9 L15 9 L28 -4 L10 -4 L0 -24 L-10 -4 Z"/><path class="d" d="M-10 -4 L0 9 L10 -4"/></g><path class="d" d="M-40 14 q8 -4 16 0 M24 14 q8 -4 16 0" opacity=".7"/></g>`,
-birds:(x,y)=>{{let s='';[[-30,-34,1],[0,-46,.8],[26,-30,.9]].forEach(([dx,dy,k],i)=>{{s+=`<g transform="translate(${{x+dx}} ${{y+dy}}) scale(${{k}})"><path class="d" d="M-10 0 Q-5 -7 0 0 Q5 -7 10 0"><animate attributeName="d" values="M-10 0 Q-5 -7 0 0 Q5 -7 10 0;M-10 -3 Q-5 2 0 0 Q5 2 10 -3;M-10 0 Q-5 -7 0 0 Q5 -7 10 0" dur="${{1.1+i*.2}}s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;10 -4;0 0" dur="${{5+i}}s" repeatCount="indefinite"/></g>`}});return s}},
-fisher:(x,y,w)=>{{const side=x>W*0.5?-1:1;const bx=x+side*(w/2+24);return `<g transform="translate(${{bx}} ${{y}}) scale(${{side}} 1)"><path class="d" fill="var(--card)" d="M-20 16 Q-16 0 0 2 Q16 0 20 16 Z"/><circle class="d" cx="2" cy="-20" r="5"/><path class="d" d="M-6 -24 L2 -33 L10 -24 Z" fill="var(--card)"/><path class="d" d="M2 -15 L0 2 M0 2 L10 5 L11 13 M1 -9 L12 -13"/><path class="d" d="M12 -13 Q-14 -44 -${{w/2+34}} -30"/><path class="d" d="M-${{w/2+34}} -30 L-${{w/2+34}} 8"><animate attributeName="d" values="M-${{w/2+34}} -30 L-${{w/2+34}} 8;M-${{w/2+34}} -30 L-${{w/2+33}} 11;M-${{w/2+34}} -30 L-${{w/2+34}} 8" dur="2.6s" repeatCount="indefinite"/></path><circle cx="-${{w/2+34}}" cy="9" r="2.6" fill="var(--pen)"/></g>`}},
-fish:(x,y)=>`<g transform="translate(${{x}} ${{y+10}})"><g><animateTransform attributeName="transform" type="rotate" values="-75 0 22;75 0 22;75 0 22" keyTimes="0;.45;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.08;.38;.46;1" dur="3.2s" repeatCount="indefinite"/><path fill="var(--pen)" d="M-9 0 Q0 -7 9 0 Q0 7 -9 0 Z M8 0 L14 -5 L14 5 Z" transform="translate(0 -10)"/></g><ellipse class="d" cx="0" cy="14" rx="16" ry="3.5" opacity=".6"/></g>`,
-falls:(x,y,w)=>{{let s=`<g transform="translate(${{x}} ${{y-26}})"><path class="d" fill="var(--card)" d="M-${{w/2+22}} 4 q8 -12 18 -4 q10 -12 20 -2 q8 -10 18 -2 q10 -10 18 0 q8 -10 18 -2 q8 -10 ${{Math.max(0,w-70)}} 0 q10 -10 ${{22}} 4 Z"/>`;for(let i=0;i<7;i++){{const fx=-w/2+6+i*(w-12)/6;s+=`<path class="d" stroke-dasharray="8 7" d="M${{fx}} 4 L${{fx+2}} 54" opacity=".85"><animate attributeName="stroke-dashoffset" values="0;-30" dur="${{.7+(i%3)*.15}}s" repeatCount="indefinite"/></path>`}}for(let i=0;i<5;i++){{const mx=-w/2+i*w/4;s+=`<circle class="d" cx="${{mx}}" cy="58" r="5" opacity=".6"><animate attributeName="r" values="3;8;3" dur="${{2+i*.3}}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;.1;.7" dur="${{2+i*.3}}s" repeatCount="indefinite"/></circle>`}}return s+'</g>'}},
-lotus:(x,y)=>`<g transform="translate(${{x-6}} ${{y}})"><ellipse class="d" fill="var(--card)" cx="-14" cy="6" rx="16" ry="5"/><path class="d" fill="var(--card)" d="M6 4 Q0 -10 6 -20 Q12 -10 6 4 Z M6 4 Q-8 -4 -6 -14 Q4 -8 6 4 Z M6 4 Q20 -4 18 -14 Q8 -8 6 4 Z"/><path class="d" d="M-6 8 q12 5 26 0" opacity=".6"/></g>`,
-sail:(x,y)=>`<g transform="translate(${{x}} ${{y}})"><g><animateTransform attributeName="transform" type="rotate" values="-3;3;-3" dur="4s" repeatCount="indefinite"/><path class="d" fill="var(--card)" d="M-24 0 L24 0 L16 10 L-16 10 Z"/><path class="d" d="M0 0 V-40"/><path class="d" fill="var(--card)" d="M2 -38 Q18 -20 20 -4 L2 -4 Z"/><path class="d" fill="var(--card)" d="M-2 -32 Q-14 -18 -14 -4 L-2 -4 Z"/><path class="d" d="M0 -40 L8 -37 L0 -34"/></g><path class="d" d="M-34 16 q8 -4 16 0 M20 16 q8 -4 16 0" opacity=".7"/></g>`
-}};
-const order=['boat','birds','fisher','fish','falls','lotus','sail','birds','fish','boat'];
-function build(){{
- W=document.documentElement.clientWidth;
- const foot=document.querySelector('footer');H=foot.offsetTop;
- const tip=document.getElementById('tip').getBoundingClientRect();
- x0=tip.left+scrollX;y0=tip.top+scrollY;endY=H;
- maxW=W<560?50:84;amp=Math.min(W*0.2,150);
- svg.setAttribute('width',W);svg.setAttribute('height',H+80);svg.style.height=(H+80)+'px';svg.setAttribute('viewBox',`0 0 ${{W}} ${{H+80}}`);
- const L=[],R=[],C1=[],C2=[];
- for(let y=y0;y<=endY;y+=6){{const c=cx(y),w=wd(y);L.push([c-w/2,y]);R.push([c+w/2,y]);C1.push([c+w*.16,y]);C2.push([c-w*.24,y])}}
- const last=L[L.length-1],lr=R[R.length-1];
- L.push([W+40,endY+70]);R.push([W+40,endY+10]);
- const f=a=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
- rv.setAttribute('d',f(L)+R.reverse().map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')+'Z');
- const sub=a=>a.filter((p,i)=>t(p[1])>.12);
- s1.setAttribute('d',f(sub(C1)));s2.setAttribute('d',f(sub(C2)));
- const st=[...document.querySelectorAll('.stop')];let html='';items=[];
- for(let i=0;i<st.length-1;i++){{const a=st[i].getBoundingClientRect(),b=st[i+1].getBoundingClientRect();const gy=(a.bottom+b.top)/2+scrollY;const k=order[i%order.length];const x=cx(gy),w=wd(gy);html+=`<g class="dk" data-y="${{gy}}">${{D[k](x,gy,w)}}</g>`}}
- const fl=document.querySelector('.feat').getBoundingClientRect(),j=document.querySelector('.stop').getBoundingClientRect();
- const gy=(fl.bottom+j.top)/2+scrollY;html=`<g class="dk" data-y="${{gy}}">${{D.birds(cx(gy),gy,wd(gy))}}</g>`+html;
- const ab=document.getElementById('about').getBoundingClientRect(),ls=st[st.length-1].getBoundingClientRect();
- const gy2=(ls.bottom+ab.top)/2+scrollY;html+=`<g class="dk" data-y="${{gy2}}">${{D.sail(cx(gy2),gy2,wd(gy2))}}</g>`;
- deco.innerHTML=html;items=[...deco.children];
- fr.setAttribute('width',W+60);
- if(reduce){{svg.pauseAnimations&&svg.pauseAnimations()}}
- target=reduce?H+80:scrollY+innerHeight*0.92;if(reduce||reveal===0)reveal=target;paint();
-}}
-function paint(){{fr.setAttribute('height',Math.max(0,reveal));for(const g of items)if(+g.dataset.y<reveal+30)g.classList.add('on')}}
-function tick(){{target=reduce?H+80:Math.max(target,scrollY+innerHeight*0.92);const d=target-reveal;if(Math.abs(d)>.5){{reveal+=d*0.08;paint()}}requestAnimationFrame(tick)}}
-let to;function rb(){{clearTimeout(to);to=setTimeout(build,120)}}
-addEventListener('resize',rb);
-build();(document.fonts&&document.fonts.ready||Promise.resolve()).then(build);addEventListener('load',build);
-reveal=Math.min(reveal,innerHeight*0.92);requestAnimationFrame(tick);
-}}</script>
+<script src="river.js"></script>
 </body>
 </html>
 """
@@ -362,6 +316,8 @@ about = head(f"About {NAME} ({SHORT}) — poet, English & Telugu",
 <p>An engineer by profession and a student of law, he writes the way he thinks: by questioning. His poems are collected here under the name <a href="index.html">Bleeding Ink</a>.</p>
 <h2>Poems</h2>
 <ul>{plist}</ul>
+<h2>Find Durga online</h2>
+<ul><li><a href="https://www.linkedin.com/in/durgapedagopu-pmp" rel="me noopener" target="_blank">LinkedIn — Durga Pedagopu</a></li><li><a href="https://www.instagram.com/durgapedagopu/" rel="me noopener" target="_blank">Instagram — @durgapedagopu</a></li><li><a href="https://www.threads.com/@durgapedagopu" rel="me noopener" target="_blank">Threads — @durgapedagopu</a></li></ul>
 </main>
 {FOOT.replace('{up}', '')}
 </body>
