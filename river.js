@@ -3,10 +3,11 @@
 const svg = document.getElementById('river'), rv = document.getElementById('rv'),
   s1 = document.getElementById('sh1'), s2 = document.getElementById('sh2'),
   deco = document.getElementById('deco'), fr = document.getElementById('flowRect'),
-  boat = document.getElementById('boat');
+  boat = document.getElementById('boat'), bk1 = document.getElementById('bk1'), bk2 = document.getElementById('bk2'), s3 = document.getElementById('sh3');
+let active = null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W, H, y0, x0, endY, maxW, amp, reveal = 0, target = 0, items = [], docks = [];
-let by = 0, bTarget = 0, idle = null, scrolling = false;
+let by = 0, bTarget = 0, idle = null, scrolling = false, dockEl = null;
 const cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const t = y => cl((y - y0) / (endY - y0), 0, 1);
 function cx(y) { const k = t(y); const base = x0 + (W * 0.8 - x0) * (k - Math.sin(2 * Math.PI * k) / (2 * Math.PI)); return base + amp * Math.min(1, k * 5) * Math.sin(k * Math.PI * 7); }
@@ -108,16 +109,17 @@ function build() {
   H = document.querySelector('footer').offsetTop;
   const tip = document.getElementById('tip').getBoundingClientRect();
   x0 = tip.left + scrollX; y0 = tip.top + scrollY; endY = H;
-  maxW = W < 560 ? 46 : 80; amp = Math.min(W * 0.2, 150);
+  maxW = W < 560 ? 74 : 120; amp = Math.min(W * 0.2, 150);
   svg.setAttribute('width', W); svg.setAttribute('height', H + 80); svg.style.height = (H + 80) + 'px';
   svg.setAttribute('viewBox', `0 0 ${W} ${H + 80}`);
-  const Lp = [], Rp = [], C1 = [], C2 = [];
-  for (let y = y0; y <= endY; y += 6) { const c = cx(y), w = wd(y); Lp.push([c - w / 2, y]); Rp.push([c + w / 2, y]); C1.push([c + w * .16, y]); C2.push([c - w * .24, y]); }
+  const Lp = [], Rp = [], C1 = [], C2 = [], C3 = [];
+  for (let y = y0; y <= endY; y += 6) { const c = cx(y), w = wd(y); Lp.push([c - w / 2, y]); Rp.push([c + w / 2, y]); C1.push([c + w * .16, y]); C2.push([c - w * .24, y]); C3.push([c + w * .36, y]); }
   Lp.push([W + 40, endY + 70]); Rp.push([W + 40, endY + 10]);
   const f = a => a.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+  bk1.setAttribute('d', f(Lp.map(p => [p[0] - 2, p[1]]))); bk2.setAttribute('d', f(Rp.map(p => [p[0] + 2, p[1]])));
   rv.setAttribute('d', f(Lp) + Rp.reverse().map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z');
   const sub = a => a.filter(p => t(p[1]) > .12);
-  s1.setAttribute('d', f(sub(C1))); s2.setAttribute('d', f(sub(C2)));
+  s1.setAttribute('d', f(sub(C1))); s2.setAttribute('d', f(sub(C2))); s3.setAttribute('d', f(sub(C3)));
 
   const stops = [...document.querySelectorAll('.stop')];
   const feat = document.querySelector('.feat').getBoundingClientRect();
@@ -126,18 +128,20 @@ function build() {
     const above = i ? stops[i - 1].getBoundingClientRect().bottom : feat.bottom;
     const gy = (above + st.getBoundingClientRect().top) / 2 + scrollY;
     html += `<g class="dk" data-y="${gy}">${scene(i, cx(gy), gy, wd(gy))}</g>`;
-    docks.push(gy + 30);
+    const top = st.getBoundingClientRect().top + scrollY, li = st.getBoundingClientRect();
+    docks.push({ y: top - 38, el: st });
+    const fx = cx(top - 10) - li.left; st.style.setProperty('--fx', fx.toFixed(0) + 'px'); st.style.setProperty('--dx', (fx > li.width / 2 ? -1 : 1) * 26 + 'px');
   });
   const ab = document.getElementById('about').getBoundingClientRect(), ls = stops[stops.length - 1].getBoundingClientRect();
   const ge = (ls.bottom + ab.top) / 2 + scrollY;
   html += `<g class="dk" data-y="${ge}">${at(cx(ge) - 34, ge + 10, 1, K.lotus())}${at(cx(ge) + 30, ge + 30, .9, K.lotus())}</g>`;
-  docks.push(ge + 10);
+  docks.push({ y: ge + 10, el: null });
   deco.innerHTML = html; items = [...deco.children];
   fr.setAttribute('width', W + 60);
   if (reduce && svg.pauseAnimations) svg.pauseAnimations();
   target = reduce ? H + 80 : Math.max(target, scrollY + innerHeight * 0.92);
   if (reduce || reveal === 0) reveal = Math.min(target, reduce ? H + 80 : innerHeight * 0.92);
-  if (!by) by = bTarget = docks[0] - 140;
+  if (!by) by = bTarget = docks[0].y - 160;
   dockNow();
   paint();
 }
@@ -148,16 +152,16 @@ function paint() {
 }
 function placeBoat() {
   const y = cl(by, y0 + 40, endY - 10), x = cx(y);
-  const ang = Math.atan2(cx(y + 4) - cx(y - 4), 8) * -57.3 * 0.5;
-  boat.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${cl(ang, -18, 18).toFixed(1)}) scale(${(0.75 + 0.35 * t(y)).toFixed(2)})`);
+  const ang = Math.atan2(-(cx(y + 6) - cx(y - 6)), 12) * 57.3;   /* bow points downstream */
+  boat.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${(1.1 + 0.3 * t(y)).toFixed(2)})`);
 }
 function dockNow() {
   /* glide to the landing of the poem being read */
   const anchor = scrollY + innerHeight * 0.38;
   let best = docks[0], bd = 1e9;
-  for (const g of docks) { const dd = Math.abs(g - anchor); if (dd < bd && g > scrollY + 40 && g < scrollY + innerHeight - 40) { bd = dd; best = g; } }
-  if (bd === 1e9) for (const g of docks) { const dd = Math.abs(g - anchor); if (dd < bd) { bd = dd; best = g; } }
-  bTarget = best;
+  for (const g of docks) { const dd = Math.abs(g.y - anchor); if (dd < bd && g.y > scrollY + 40 && g.y < scrollY + innerHeight - 120) { bd = dd; best = g; } }
+  if (bd === 1e9) for (const g of docks) { const dd = Math.abs(g.y - anchor); if (dd < bd) { bd = dd; best = g; } }
+  bTarget = best.y; dockEl = best.el;
 }
 function tick() {
   if (!reduce) target = Math.max(target, scrollY + innerHeight * 0.92);
@@ -167,6 +171,9 @@ function tick() {
   const db = bTarget - by;
   by += reduce ? db : db * (scrolling ? 0.14 : 0.05);
   placeBoat();
+  /* docked: a fish leaps onto the poem to invite a tap */
+  const docked = !scrolling && Math.abs(db) < 3 && dockEl ? dockEl : null;
+  if (docked !== active) { if (active) active.classList.remove('called'); if (docked) docked.classList.add('called'); active = docked; }
   requestAnimationFrame(tick);
 }
 addEventListener('scroll', () => { scrolling = true; clearTimeout(idle); idle = setTimeout(() => { scrolling = false; dockNow(); }, 220); }, { passive: true });

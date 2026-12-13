@@ -182,7 +182,8 @@ for n, p in enumerate(POEMS):
 <h3 class="{'te' if te else ''}">{E(p['title'])}</h3>
 {f'<span class="s">{E(p["sub"])}</span>' if p.get('sub') else ''}
 <span class="fl {'te' if te else ''}">{fl}…</span>
-</a></li>
+<span class="go">Read the poem <b>→</b></span>
+</a><span class="jumper" aria-hidden="true"><svg viewBox="-22 -12 44 24"><path fill="var(--pen)" d="M-16 0 Q-2 -11 12 0 Q-2 11 -16 0 Z M11 0 L20 -8 L20 8 Z"/><circle cx="-9" cy="-2" r="1.8" fill="var(--card)"/><path d="M-2 -5 Q2 0 -2 5" stroke="var(--card)" stroke-width="1.4" fill="none"/></svg></span><span class="splash" aria-hidden="true"></span></li>
 """
 
 ld_home = [{"@context": "https://schema.org", "@graph": [
@@ -198,14 +199,19 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
             "Bleeding Ink is a personal poetry website with poems in English and Telugu. A fountain-pen nib drips ink that becomes a river flowing down the page as you scroll, past a paper boat, a fisherman, a waterfall, jumping fish and birds, with each poem a paper note along the river. Warm paper and deep blue ink; a poetry collection or poet's homepage.",
             0, "website") + f"""<body class="home">
 <svg id="river" aria-hidden="true"><defs><clipPath id="flow"><rect id="flowRect" x="0" y="0" width="0" height="0"/></clipPath></defs>
-<g clip-path="url(#flow)"><path id="rv" fill="var(--pen)"/><path id="sh1" class="shine"/><path id="sh2" class="shine s2"/></g>
+<g clip-path="url(#flow)"><path id="rv" fill="var(--pen)"/><path id="bk1" class="bank"/><path id="bk2" class="bank"/><path id="sh1" class="shine"/><path id="sh2" class="shine s2"/><path id="sh3" class="shine s3"/></g>
 <g id="deco"></g>
-<g id="boat"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.5;0 0" dur="2.8s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="rotate" additive="sum" values="-3;3;-3" dur="3.6s" repeatCount="indefinite"/>
-<path class="d" fill="var(--card)" d="M-30 -4 L-16 10 L16 10 L30 -4 L11 -4 L0 -27 L-11 -4 Z"/><path class="d" d="M-11 -4 L0 10 L11 -4 M-5 -16 h10" opacity=".8"/></g>
-<path class="d" d="M-40 14 q7 -4 14 0 M26 14 q7 -4 14 0" opacity=".6"><animate attributeName="opacity" values=".6;.15;.6" dur="2.8s" repeatCount="indefinite"/></path></g></svg>
+<g id="boat">
+<path class="d" d="M-7 -26 Q-15 -42 -24 -54 M7 -26 Q15 -42 24 -54" opacity=".5"><animate attributeName="opacity" values=".55;.15;.55" dur="2.4s" repeatCount="indefinite"/></path>
+<g><animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="3.2s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.05;1" dur="2.6s" repeatCount="indefinite"/>
+<path class="d" fill="var(--card)" d="M0 26 L11 11 L11 -15 L0 -24 L-11 -15 L-11 11 Z"/>
+<path class="d" fill="var(--card)" d="M-11 -15 L0 -5 L11 -15 L11 11 L0 3 L-11 11 Z"/>
+<path class="d" d="M0 -24 V-5 M0 3 V26" opacity=".7"/></g></g></svg>
 <style>
 #river{{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}}
-#rv{{opacity:.9}}
+#rv{{opacity:.84}}
+.bank{{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linecap:round;opacity:.9}}
+.shine.s3{{stroke-width:1.2;stroke-dasharray:10 70;animation-duration:5s;opacity:.28}}
 .shine{{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;opacity:.4;stroke-dasharray:46 80;animation:flowing 4s linear infinite}}
 .shine.s2{{stroke-width:1.4;stroke-dasharray:18 96;animation-duration:6.5s;opacity:.3}}
 @keyframes flowing{{to{{stroke-dashoffset:-252}}}}
@@ -248,7 +254,7 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 <section class="feat" aria-label="A line from Naivedyam">
 <q>We could not offer You a single thing<br>You gave us<br>in its purest form.</q>
 <a href="poems/naivedyam.html">Read “Naivedyam”</a>
-<p class="hint">Scroll down and follow the paper boat — it stops at every poem.</p>
+<p class="hint">Scroll down and follow the paper boat. Wherever you stop, it docks — and a fish leaps onto that poem.</p>
 </section>
 
 <style>
@@ -266,6 +272,19 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 .fl{{display:block;margin-top:10px;font-size:17.5px;line-height:1.5}}
 .fl.te{{font-size:16px;line-height:1.8}}
 .card:hover h3{{color:var(--pen)}}
+.stop{{position:relative}}
+.go{{display:inline-block;margin-top:14px;font-size:16px;color:var(--pen);opacity:.6;transition:opacity .4s}}
+.go b{{display:inline-block;font-weight:400;transition:transform .4s}}
+.called .card{{box-shadow:0 0 0 2px var(--pen),0 10px 34px rgb(0 0 0/.14);transform:rotate(0)}}
+.called .go{{opacity:1}}.called .go b{{animation:nudge 1s ease-in-out infinite}}
+@keyframes nudge{{50%{{transform:translateX(6px)}}}}
+.jumper{{position:absolute;left:var(--fx,50%);top:-34px;width:40px;height:22px;margin-left:-20px;opacity:0;pointer-events:none;z-index:3}}
+.jumper svg{{display:block;width:100%;height:100%}}
+.called .jumper{{animation:leap 3.2s ease-in-out .3s infinite}}
+@keyframes leap{{0%{{transform:translate(0,12px) rotate(-70deg);opacity:0}}8%{{opacity:1}}38%{{transform:translate(var(--dx),-60px) rotate(0deg)}}62%{{transform:translate(calc(var(--dx) * 2),44px) rotate(60deg);opacity:1}}68%{{transform:translate(calc(var(--dx) * 2),36px) rotate(40deg)}}74%{{transform:translate(calc(var(--dx) * 2),44px) rotate(60deg)}}80%{{transform:translate(calc(var(--dx) * 2),40px) rotate(50deg)}}92%{{opacity:1}}100%{{transform:translate(calc(var(--dx) * 2),44px) rotate(60deg);opacity:0}}}}
+.splash{{position:absolute;left:var(--fx,50%);top:-26px;width:36px;height:10px;margin-left:-18px;border:1.6px solid var(--pen);border-radius:50%;opacity:0;pointer-events:none;z-index:2}}
+.called .splash{{animation:splash 3.2s ease-out .3s infinite}}
+@keyframes splash{{0%{{transform:scale(.3);opacity:.9}}25%{{transform:scale(1.4);opacity:0}}100%{{opacity:0}}}}
 .intro{{position:relative;z-index:1;text-align:center;color:var(--muted);font-style:italic;margin:130px 20px -70px;font-size:17px}}
 </style>
 <main>
