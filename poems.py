@@ -1,0 +1,215 @@
+# The poems, typed from Durga's images. Order = order on the site.
+# Line marks: a line starting with "_" is set in italic accent (refrains).
+# A blank line starts a new stanza.
+
+POEMS = [
+ dict(slug="naivedyam", lang="en", title="Naivedyam", sub="The Offering", te_title="నైవేద్యం",
+  img=["naivedyam"], text="""
+_I wanted to offer You milk,
+but realised the cows were injected for more,
+and the calves were left starving.
+
+_I wanted to offer You ghee,
+but realised it is mixed
+with things no cow ever gave.
+
+_I wanted to offer You fruits,
+but realised they ripen in chemicals,
+sprayed with poison to look fresh.
+
+_I wanted to offer You honey,
+but realised the smoke and fear
+those tiny bees have been through.
+
+_I wanted to offer You water,
+but realised our rivers now carry
+what our factories and homes throw away.
+
+_I wanted to offer You air,
+but realised we haven’t spared that either.
+
+_We could not offer You a single thing
+_You gave us
+_in its purest form.
+
+Give us the strength and wisdom
+to preserve what little purity remains,
+so our next generation may inherit
+less of our sins and more of Your creation.
+"""),
+ dict(slug="republic-day", lang="en", title="Republic Day", img=["republic-day", "republic-day-handwritten"], text="""
+_What is a right,
+If Article 21 did not protect life and dignity?
+
+_What is equality,
+If Article 14 did not stand between power and prejudice?
+
+_What is freedom,
+If Article 19 did not give voice, movement, and choice?
+
+_What is power,
+If Articles 32 and 226 did not allow the citizen to question it?
+
+_What is August 15,
+If we couldn’t achieve January 26?
+"""),
+ dict(slug="prashniste", lang="te", title="ప్రశ్నిస్తే…", sub="If we question…", img=["prashniste"], text="""
+ప్రశ్నిస్తే పాకిస్తానీయులం…
+విమర్శిస్తే విద్రోహులం…
+వివరిస్తే వితండవాదులం…
+
+అర్ధ సత్యాలు… అంధ విశ్వాసాలు…
+కళ్లతో వింటారు… చెవులతో చూస్తారు…
+
+సామాజిక మాధ్యమాల్లో మాత్రమే
+సాటి పౌరులతో వీరులవుతారు…
+నిజాన్ని ప్రశ్నించాల్సి వస్తే
+నిశ్శబ్దానికే బానిసలవుతారు.
+"""),
+ dict(slug="accomplices", lang="en", title="Accomplices", ded="Sphoorthi Oum", date="2 December 2026", img=["accomplices"], text="""
+We ignore the crimes of our friends
+We ignore the crimes of our own caste.
+We ignore the crimes of those who share our faith.
+We ignore the crimes of our favorite leaders
+
+We find excuses.
+We call it a mistake, a conspiracy, a lie
+We silence our conscience
+to protect our people we choose to stand with.
+
+_But we are not merely ignoring the crime.
+
+We are witnessing it.
+We are tolerating it.
+We are teaching the guilty
+that they can do it again.
+
+With every crime we excuse,
+we encourage another.
+
+With every wrong we defend,
+we give courage to the next offender.
+
+_We are not silent spectators.
+_We are Accomplices.
+"""),
+ dict(slug="vidyarthula-poratam", lang="te", title="విద్యార్థుల పోరాటం", sub="The students’ struggle", img=["vidyarthula-poratam"], text="""
+విద్యార్థుల పోరాటం
+ఉన్నత విద్య కోసం…
+విద్యాహీనుల పోరాటం
+ఉన్నత ప్రభువుల కోసం…
+
+విద్య ఉన్నవాడికే తెలుస్తాయి
+పరీక్షల కష్టాలు,
+విద్యార్థి చెమట వెనుక దాగిన ఆశలు.
+
+విద్యార్థులను కేవలం వాడుకున్నవారికి
+ఏమి తెలుస్తుంది?
+అణచివేత తప్ప… అవమానం తప్ప…
+
+ఒక పుస్తకం కోసం పోరాడే చేతులు,
+రేపటి దేశాన్ని నిర్మించే చేతులు.
+_ఆ చేతులకు సంకెళ్లు కాదు,
+_సమాధానాలు కావాలి.
+"""),
+ dict(slug="i-must-be-god", lang="en", title="I Must Be God", img=["i-must-be-god"], text="""
+My roots go deeper
+in search of the world beneath
+
+My branches go taller
+in search of the world beyond
+
+My trunk go wider
+in search of the world around
+
+My branches give shelter
+My leaves give cover
+My fruits give food
+
+My life supports many lives
+My death lights many houses
+My fossil fuels the next generation.
+
+My life is stationary
+My impact is for generations
+My existence is vital for Life on Earth.
+
+_I must be God but people call me
+_Tree and they pledge to save me.
+_I am the one saving them.
+"""),
+ dict(slug="andaru-rajulaite", lang="te", title="అందరూ రాజులైతే…", sub="If everyone is a king…", ded="Sphoorthi Oum", date="14 February 2026", img=["andaru-rajulaite"], text="""
+అందరూ రాజులైతే… మరి సేవకులు ఎవరు?
+సేవకులే లేని రాజ్యంలో నాయకులు ఎందుకు?
+ప్రజా నాయకత్వంలో… ఉంటుందా ప్రజల నాయకత్వం…?
+
+నన్ను రాజుని చేస్తే… నాయకుడికి నష్టం
+నేనే రాజుగా ఎదిగితే… నాయకుడికి కష్టం
+నాయకుడు నన్ను రాజుని చేస్తాడు… అనేది ఆశ
+నేనే రాజుగా మారాలి అనేది ఆశయం…!
+
+నాయకుడి పై నమ్మకం చేయిస్తుంది మన చేత ఊడిగం.
+_నన్ను నేను నమ్ముకుంటే చేరుస్తుంది కదా మన గమ్యం!
+"""),
+ dict(slug="rahuvata-ketuvata", lang="te", title="రాహువట… కేతువట…", sub="Rahu, they say… Ketu, they say…", img=["rahuvata-ketuvata"], text="""
+రాహువట… కేతువట… రాక్షసులట
+అమృతపు చుక్క అమరత్వం ఇచ్చెనట.
+ఆదర్శమట మా నాయకులకు…!
+అవినీతి, అక్రమంతో అమరత్వ సిద్ధి, అధికార లబ్ధి.
+
+రాహు ప్రభావం కొన్ని నిమిషాలే;
+‘అతి’ నీతి నాయకుల అధికారం
+మనకు అంధకారం, భవిష్యత్తు బానిసత్వం.
+
+ప్రశ్నించము…! ప్రతిఘటించలేము…!
+నిస్సహాయతా…? నిరక్షరాస్యతా…?
+
+దోషనివారణ పూజలేమీ లేవు;
+తరాల తరబడి నాయకుల భజనే…
+_మన శాపమా? మన వైఫల్యమా?
+"""),
+ dict(slug="understand-the-constitution", lang="en", title="If You Don’t Understand the Constitution", img=["understand-the-constitution"], text="""
+If you don’t understand the Constitution,
+you don’t understand your power.
+If you don’t understand your power,
+you don’t truly understand B. R. Ambedkar.
+
+If you claim to love B. R. Ambedkar
+but ignore the Constitution —
+you are not truly respecting B. R. Ambedkar.
+
+_The Constitution isn’t broken.
+_The system is.
+If you can’t see that,
+you’re disrespecting yourself.
+"""),
+ dict(slug="eye", lang="en", title="Eye", img=["eye"], text="""
+Eye shows you the nature –
+Its beauty, its flaws, its truth.
+
+You see not just what is there,
+but what your mind chooses to see
+
+Eye reveals your nature to the world –
+Happy, sad, pleasant or angry.
+
+_Eyes are not only windows;
+_They are mirrors that return your own reflection.
+
+You may be judged in the same way
+you choose to judge others
+
+Everyone carries their own perceptions
+and preferences; what is seen is
+not always what is real
+"""),
+ dict(slug="believe-in-god", lang="en", title="Believe in God", img=["believe-in-god"], text="""
+Believe in God,
+Surrender to God.
+Religion needs God to control you.
+Religion classifies you in caste.
+Religion controls your belief system.
+Religion dictates your life and future generations.
+_Religion needs you — not the other way around.
+"""),
+]

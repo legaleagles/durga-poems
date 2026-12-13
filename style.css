@@ -1,0 +1,21 @@
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#0e1422);--card:light-dark(#fffdf8,#141c2e);--ink:light-dark(#17213a,#ece6d8);--pen:light-dark(#1d3a9a,#93b1ff);--muted:light-dark(#5d6478,#a4abbd);--line:light-dark(#e1d7c3,#273150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "EB Garamond",Georgia,serif;overflow-x:clip}
+[lang=te],.te{font-family:"Noto Serif Telugu","EB Garamond",serif;line-height:1.85}
+a{color:var(--pen)}
+h1,h2{font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;max-width:680px;margin:0 auto;font-size:17px}
+.top a{text-decoration:none;color:var(--ink);font-weight:600}
+.top span{color:var(--muted);font-style:italic}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 20px 40px;text-align:center;color:var(--muted);font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--pen);color:var(--pen);background:none;font:inherit;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--pen);color:var(--bg)}
+.btn:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
