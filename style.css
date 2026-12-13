@@ -19,3 +19,12 @@ footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 20px 40px;t
 .btn.fill{background:var(--pen);color:var(--bg)}
 .btn:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top a{display:inline-flex;align-items:center;gap:8px}
+.top .muted{color:var(--muted);font-weight:400;font-style:italic}
+.nib{width:14px;height:19px;color:var(--pen);flex:none}
+.inkline{position:fixed;left:7px;top:0;bottom:0;width:3px;z-index:5;pointer-events:none}
+.inkline i{position:absolute;inset:0;background:var(--pen);transform-origin:top;transform:scaleY(0);opacity:.7;border-radius:2px}
+.inkline b{position:absolute;left:-4px;width:11px;height:14px;margin-top:-9px;background:var(--pen);border-radius:50% 50% 50% 50%/40% 40% 60% 60%;opacity:.85}
+footer{position:relative;z-index:2;background:var(--bg)}
+footer .fname{color:var(--ink);font-weight:600;text-decoration:none;font-size:17px}
+h3{margin:0}
