@@ -1,10 +1,9 @@
 # The poems, typed from Durga's images. Order = order on the site.
 # Line marks: a line starting with "_" is set in italic accent (refrains).
-# A blank line starts a new stanza.
+# A blank line starts a new stanza. img=[] when there is no original image.
 
 POEMS = [
- dict(slug="naivedyam", lang="en", title="Naivedyam", sub="The Offering", te_title="నైవేద్యం",
-  img=["naivedyam"], text="""
+ dict(slug='naivedyam', lang='en', title='Naivedyam', sub='The Offering', te_title='నైవేద్యం', img=['naivedyam'], text="""
 _I wanted to offer You milk,
 but realised the cows were injected for more,
 and the calves were left starving.
@@ -37,7 +36,7 @@ to preserve what little purity remains,
 so our next generation may inherit
 less of our sins and more of Your creation.
 """),
- dict(slug="republic-day", lang="en", title="Republic Day", img=["republic-day", "republic-day-handwritten"], text="""
+ dict(slug='republic-day', lang='en', title='Republic Day', img=['republic-day', 'republic-day-handwritten'], text="""
 _What is a right,
 If Article 21 did not protect life and dignity?
 
@@ -53,7 +52,7 @@ If Articles 32 and 226 did not allow the citizen to question it?
 _What is August 15,
 If we couldn’t achieve January 26?
 """),
- dict(slug="prashniste", lang="te", title="ప్రశ్నిస్తే…", sub="If we question…", img=["prashniste"], text="""
+ dict(slug='prashniste', lang='te', title='ప్రశ్నిస్తే…', sub='If we question…', img=['prashniste'], text="""
 ప్రశ్నిస్తే పాకిస్తానీయులం…
 విమర్శిస్తే విద్రోహులం…
 వివరిస్తే వితండవాదులం…
@@ -66,7 +65,7 @@ If we couldn’t achieve January 26?
 నిజాన్ని ప్రశ్నించాల్సి వస్తే
 నిశ్శబ్దానికే బానిసలవుతారు.
 """),
- dict(slug="accomplices", lang="en", title="Accomplices", ded="Sphoorthi Oum", date="2 December 2026", img=["accomplices"], text="""
+ dict(slug='accomplices', lang='en', title='Accomplices', ded='Sphoorthi Oum', date='2 December 2026', img=['accomplices'], text="""
 We ignore the crimes of our friends
 We ignore the crimes of our own caste.
 We ignore the crimes of those who share our faith.
@@ -93,7 +92,48 @@ we give courage to the next offender.
 _We are not silent spectators.
 _We are Accomplices.
 """),
- dict(slug="vidyarthula-poratam", lang="te", title="విద్యార్థుల పోరాటం", sub="The students’ struggle", img=["vidyarthula-poratam"], text="""
+ dict(slug='if-i-believe-in-god', lang='en', title='If I Believe in God', img=[], text="""
+_If I believe in God —
+why should I worry
+about my security?
+
+_If I believe in God —
+why should I worry
+about my family?
+
+_If I believe in God —
+why should I worry
+about my religion?
+
+_If I believe in God —
+why should I worry
+about my nation’s security?
+
+_If I believe in God —
+why should I praise the leaders
+for doing their job?
+
+_If I believe in God —
+why should I fear
+enemy countries?
+
+_If I believe in God —
+why shouldn’t I treat everything
+with compassion?
+
+_If I believe in God —
+why couldn’t I accept everything
+as His teaching?
+
+_If I believe in God —
+why wouldn’t I practice His principles
+with respect, not abuse?
+
+_If I believe in God —
+_why don’t I believe
+_in myself?
+"""),
+ dict(slug='vidyarthula-poratam', lang='te', title='విద్యార్థుల పోరాటం', sub='The students’ struggle', img=['vidyarthula-poratam'], text="""
 విద్యార్థుల పోరాటం
 ఉన్నత విద్య కోసం…
 విద్యాహీనుల పోరాటం
@@ -112,7 +152,7 @@ _We are Accomplices.
 _ఆ చేతులకు సంకెళ్లు కాదు,
 _సమాధానాలు కావాలి.
 """),
- dict(slug="i-must-be-god", lang="en", title="I Must Be God", img=["i-must-be-god"], text="""
+ dict(slug='i-must-be-god', lang='en', title='I Must Be God', img=['i-must-be-god'], text="""
 My roots go deeper
 in search of the world beneath
 
@@ -138,7 +178,24 @@ _I must be God but people call me
 _Tree and they pledge to save me.
 _I am the one saving them.
 """),
- dict(slug="andaru-rajulaite", lang="te", title="అందరూ రాజులైతే…", sub="If everyone is a king…", ded="Sphoorthi Oum", date="14 February 2026", img=["andaru-rajulaite"], text="""
+ dict(slug='not-for-yourself', lang='en', title='Not For Yourself', img=['not-for-yourself'], text="""
+You are not missed —
+You are not scarce.
+
+You don’t miss them —
+You are full of You.
+
+Drain Yourself of You —
+_Like a cup emptied,
+_You can hold the rain.
+
+Everything is not about You —
+Everything is not for You.
+You are not for Yourself.
+_You belong to Your remains
+_after You are missed.
+"""),
+ dict(slug='andaru-rajulaite', lang='te', title='అందరూ రాజులైతే…', sub='If everyone is a king…', ded='Sphoorthi Oum', date='14 February 2026', img=['andaru-rajulaite'], text="""
 అందరూ రాజులైతే… మరి సేవకులు ఎవరు?
 సేవకులే లేని రాజ్యంలో నాయకులు ఎందుకు?
 ప్రజా నాయకత్వంలో… ఉంటుందా ప్రజల నాయకత్వం…?
@@ -151,7 +208,41 @@ _I am the one saving them.
 నాయకుడి పై నమ్మకం చేయిస్తుంది మన చేత ఊడిగం.
 _నన్ను నేను నమ్ముకుంటే చేరుస్తుంది కదా మన గమ్యం!
 """),
- dict(slug="rahuvata-ketuvata", lang="te", title="రాహువట… కేతువట…", sub="Rahu, they say… Ketu, they say…", img=["rahuvata-ketuvata"], text="""
+ dict(slug='the-destroyers-song', lang='en', title='The Destroyer’s Song', img=['the-destroyers-song'], text="""
+Birds fly — the dance of air.
+Birds chirp — the song of sound.
+Fish swim — the smile of water.
+Plants sway — the smile of earth.
+
+Human vision — the birth of greed.
+Human breath — the feed of the selfish.
+Human hunger — the purpose of the devil.
+Human mind — the intellect of destruction.
+
+_Human —
+_the destroyer of everything.
+"""),
+ dict(slug='mana-kosame', lang='te', title='“మన” కోసమే…', sub='Only for “us”…', img=['mana-kosame'], text="""
+కొందరు దేవుడిని నమ్ముతాము అంటారు
+కానీ దేవుడికే వీళ్ళు రక్షణ కల్పించాలని తాపత్రయ పడుతుంటారు.
+
+దేవుడు నిజమే అయితే, అందరూ తన బిడ్డలే అయితే…
+అందరిలోనూ దేవుడే ఉన్నట్టయితే…
+మరి ఎందుకు ఈ తారతమ్యాలు…!
+
+ఎవరి మీద మన ద్వేషం…
+రక్షణ భక్తులకా…
+ప్రార్థనా స్థలానికా…
+మతానికా…
+మన విశ్వాసానికా…
+మనకా…
+
+దేవుడికే రక్షణ కల్పించాలనుకోవడం అతివిశ్వాసం అవుతుందా?
+దేవుడినే నమ్ముకోవడం దైవ విశ్వాసం అవుతుందా…
+
+_“మన” కోసమే ఇదంతా, “మన”దే ఇదంతా, “మనం”యే అంతా!
+"""),
+ dict(slug='rahuvata-ketuvata', lang='te', title='రాహువట… కేతువట…', sub='Rahu, they say… Ketu, they say…', img=['rahuvata-ketuvata'], text="""
 రాహువట… కేతువట… రాక్షసులట
 అమృతపు చుక్క అమరత్వం ఇచ్చెనట.
 ఆదర్శమట మా నాయకులకు…!
@@ -168,7 +259,30 @@ _నన్ను నేను నమ్ముకుంటే చేరుస్�
 తరాల తరబడి నాయకుల భజనే…
 _మన శాపమా? మన వైఫల్యమా?
 """),
- dict(slug="understand-the-constitution", lang="en", title="If You Don’t Understand the Constitution", img=["understand-the-constitution"], text="""
+ dict(slug='punyam', lang='en', title='Punyam', img=['punyam'], text="""
+_Punyam is not a reward point
+you earn for good deeds
+and redeem for the bad.
+
+_Punyam is not a credit balance
+to spend now and repay later.
+
+_Punyam is not a bonus
+for facing life’s troubles
+and waiting for joy in return.
+
+_Punyam is not a loan
+you settle with easy moral gestures.
+
+_Punyam is neither an incentive
+for the future nor a penalty of past.
+
+_Punyam should not blackmail you —
+it should guide you
+to live peacefully,
+and mindfully.
+"""),
+ dict(slug='understand-the-constitution', lang='en', title='If You Don’t Understand the Constitution', img=['understand-the-constitution'], text="""
 If you don’t understand the Constitution,
 you don’t understand your power.
 If you don’t understand your power,
@@ -183,7 +297,35 @@ _The system is.
 If you can’t see that,
 you’re disrespecting yourself.
 """),
- dict(slug="eye", lang="en", title="Eye", img=["eye"], text="""
+ dict(slug='repati-mana-kashtaniki', lang='te', title='రేపటి మన కష్టానికి…', sub='Afraid of tomorrow…', img=['repati-mana-kashtaniki'], text="""
+రేపటి మన కష్టానికి భయపడి ఈ రోజు కష్టపడుతున్నాం,
+నిన్నటి మన సుఖం తలచుకుని నేడు బాధపడుతున్నాం.
+
+వస్తుందో రాదో తెలియని రేపటిని తలచుకుంటూ,
+రాని నిన్నటి జ్ఞాపకాలను నెమరువేసుకుంటూ,
+ఉన్న నేటిని బాధగా, భయం భయంగా గడుపుతున్నాం.
+
+రేపు అనేది ఒక కల,
+నిన్న అనేది ఒక కథ,
+భయం, కష్టం మాత్రమే మిగిలాయి మనకు చిరకాల నేస్తాలుగా!
+
+_ప్రస్తుత కష్టాన్నే ఇష్టంగా చేద్దాం,
+_అలవాటైతే కష్టం…
+_మనకు ఉండదు కదా భయం!
+"""),
+ dict(slug='future-the-biggest-fear', lang='en', title='Future – The Biggest Fear', img=['future-the-biggest-fear'], text="""
+Future is the biggest fear for most of us.
+We sacrifice today for the future.
+
+We work, we save, we exercise, we fear.
+We live, we long for
+the future us to be comfortable.
+
+We cry about the unhappy past,
+And worry about the uncertain future,
+_And forget the present.
+"""),
+ dict(slug='eye', lang='en', title='Eye', img=['eye'], text="""
 Eye shows you the nature –
 Its beauty, its flaws, its truth.
 
@@ -203,7 +345,7 @@ Everyone carries their own perceptions
 and preferences; what is seen is
 not always what is real
 """),
- dict(slug="believe-in-god", lang="en", title="Believe in God", img=["believe-in-god"], text="""
+ dict(slug='believe-in-god', lang='en', title='Believe in God', img=['believe-in-god'], text="""
 Believe in God,
 Surrender to God.
 Religion needs God to control you.

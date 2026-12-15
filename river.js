@@ -61,23 +61,51 @@ const K = {
   ground: w => d(`M0 0 H${w}`) + d(`M${w * .15} 4 h${w * .2} M${w * .55} 4 h${w * .25}`).replace('class="d"', 'class="d" opacity=".5"')
 };
 
-/* main landmark / second-bank items per poem, nominal widths */
-const SCENES = [
-  { main: [K.temple, 50, () => K.field(60), 60], other: [K.cow, 40], extra: 'calf' },   // Naivedyam
-  { main: [K.dome, 96], other: [K.flag, 40] },                                           // Republic Day
-  { main: [K.city, 76], other: [() => K.phones(3), 40] },                                // ప్రశ్నిస్తే
-  { main: [() => K.crowd(5), 56], other: [() => K.house() + at(26, 0, .8, K.house()), 56] }, // Accomplices
-  { main: [K.college, 86], other: [K.books, 30] },                                      // students
-  { main: [K.bigTree, 64], other: [K.tree, 30], sky: 'birds' },                          // I Must Be God
-  { main: [K.fort, 92], other: [() => K.crowd(3), 36] },                                 // అందరూ రాజులైతే
-  { main: [() => K.hills(90, 34), 90], other: [K.temple, 50], sky: 'eclipse' },           // రాహువట
-  { main: [K.court, 66], other: [K.book, 66] },                                          // Constitution
-  { main: [() => K.hills(90, 26), 90], other: [K.tree, 30], sky: 'eye' },                 // Eye
-  { main: [K.temples, 82], other: [() => K.house() + at(24, 0, .8, K.house()), 50] }      // Believe in God
-];
+/* extra drawings for later poems */
+Object.assign(K, {
+  diya: () => d('M-14 -6 Q0 6 14 -6 Z', 1) + d('M-10 -6 H10') + `<path fill="var(--pen)" d="M0 -8 Q-5 -16 0 -26 Q5 -16 0 -8 Z">${anim('d', 'M0 -8 Q-5 -16 0 -26 Q5 -16 0 -8 Z;M0 -8 Q-6 -15 1 -24 Q4 -16 0 -8 Z;M0 -8 Q-5 -16 0 -26 Q5 -16 0 -8 Z', 1.2)}</path>`,
+  church: () => d('M-12 0 V-20 L0 -32 L12 -20 V0 Z', 1) + d('M0 -32 V-44 M-5 -39 H5 M-3 0 V-9 a3 3 0 0 1 6 0 V0'),
+  mosque: () => d('M-14 0 V-14 H14 V0 Z', 1) + d('M-10 -14 Q0 -36 10 -14 Z', 1) + d('M0 -30 V-36') + d('M18 0 V-34 M15 -34 H21 M18 -34 V-40') + d('M-3 0 V-7 a3 3 0 0 1 6 0 V0'),
+  worship: () => at(-30, 0, .62, K.temple()) + at(0, 0, 1, K.church()) + at(30, 0, 1, K.mosque()),
+  cup: () => { let s = d('M-14 -24 H14 L10 0 H-10 Z', 1) + d('M14 -18 q8 0 8 6 q0 6 -9 6') + d('M-20 0 H20');
+    for (let i = 0; i < 4; i++) s += `<path class="d" d="M${-9 + i * 6} -58 l-2 6"><animateTransform attributeName="transform" type="translate" values="0 0;0 30" dur="1.1s" begin="${i * .27}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" dur="1.1s" begin="${i * .27}s" repeatCount="indefinite"/></path>`;
+    return s + d('M-22 -62 q4 -10 14 -6 q4 -10 16 -4 q10 -2 10 8 Z', 1); },
+  factory: () => { let s = d('M-34 0 V-22 L-20 -14 V-22 L-6 -14 V-22 L8 -14 V0 Z', 1) + d('M12 0 V-46 H22 V0 Z', 1) + d('M-26 -6 h6 v-5 h-6z M-12 -6 h6 v-5 h-6z');
+    return s + `<g>${anim('opacity', '.9;.4;.9', 3)}<circle class="d" cx="17" cy="-54" r="5" fill="var(--card)"/><circle class="d" cx="24" cy="-63" r="7" fill="var(--card)"/><circle class="d" cx="34" cy="-74" r="9" fill="var(--card)"/></g>`; },
+  hourglass: () => d('M-14 -48 H14 M-14 0 H14 M-11 -48 Q-11 -30 0 -24 Q11 -30 11 -48 M-11 0 Q-11 -18 0 -24 Q11 -18 11 0', 1) +
+    `<path fill="var(--pen)" d="M-7 -40 Q0 -30 7 -40 Z"><animate attributeName="d" values="M-7 -40 Q0 -30 7 -40 Z;M-2 -28 Q0 -26 2 -28 Z" dur="5s" repeatCount="indefinite"/></path>` +
+    `<path fill="var(--pen)" d="M-2 -2 Q0 -4 2 -2 Z"><animate attributeName="d" values="M-2 -2 Q0 -4 2 -2 Z;M-9 -2 Q0 -14 9 -2 Z" dur="5s" repeatCount="indefinite"/></path>` + d('M0 -24 V-4').replace('class="d"', 'class="d" stroke-dasharray="2 3"'),
+  scales: () => d('M0 0 V-44 M-8 0 H8') + `<g>${sway(6, 4, 0, -44)}` + d('M-26 -44 H26') + d('M-26 -44 L-34 -26 M-26 -44 L-18 -26 M26 -44 L18 -26 M26 -44 L34 -26') + d('M-36 -26 Q-26 -18 -16 -26 Z M16 -26 Q26 -18 36 -26 Z', 1) + '</g>' + circ(0, -47, 3, 1),
+  coins: () => { let s = ''; for (let i = 0; i < 5; i++) s += `<ellipse class="d" fill="var(--card)" cx="0" cy="${-3 - i * 5}" rx="11" ry="3.5"/>`; for (let i = 0; i < 3; i++) s += `<ellipse class="d" fill="var(--card)" cx="22" cy="${-3 - i * 5}" rx="11" ry="3.5"/>`; return s; },
+  sunrise: () => { let s = ''; for (let i = 0; i < 7; i++) { const a = Math.PI + (i + .5) * Math.PI / 7; s += d(`M${(Math.cos(a) * 20).toFixed(1)} ${(Math.sin(a) * 20).toFixed(1)} L${(Math.cos(a) * 28).toFixed(1)} ${(Math.sin(a) * 28).toFixed(1)}`); }
+    return `<g>${anim('opacity', '.4;1;.4', 4)}${s}</g>` + d('M-15 0 A15 15 0 0 1 15 0 Z', 1) + d('M-50 0 Q-30 -14 -14 -2 M14 -2 Q30 -14 50 0'); }
+});
 
-function scene(i, x, gy, w) {
-  const S = SCENES[i % SCENES.length], gl = gy + 44;               // ground line
+/* landmark on the wider bank, second item on the other bank — chosen per poem */
+const SCENES = {
+  'naivedyam':                   { main: [K.temple, 50, () => K.field(60), 60], other: [K.cow, 40], extra: 'calf' },
+  'republic-day':                { main: [K.dome, 96], other: [K.flag, 40] },
+  'prashniste':                  { main: [K.city, 76], other: [() => K.phones(3), 40] },
+  'accomplices':                 { main: [() => K.crowd(5), 56], other: [() => K.house() + at(26, 0, .8, K.house()), 56] },
+  'if-i-believe-in-god':         { main: [K.temple, 50], other: [K.diya, 30] },
+  'vidyarthula-poratam':         { main: [K.college, 86], other: [K.books, 30] },
+  'i-must-be-god':               { main: [K.bigTree, 64], other: [K.tree, 30], sky: 'birds' },
+  'not-for-yourself':            { main: [K.cup, 48], other: [K.tree, 30] },
+  'andaru-rajulaite':            { main: [K.fort, 92], other: [() => K.crowd(3), 36] },
+  'the-destroyers-song':         { main: [K.factory, 70], other: [K.tree, 30], sky: 'birds' },
+  'mana-kosame':                 { main: [K.worship, 92], other: [() => K.crowd(3), 36] },
+  'rahuvata-ketuvata':           { main: [() => K.hills(90, 34), 90], other: [K.temple, 50], sky: 'eclipse' },
+  'punyam':                      { main: [K.scales, 72], other: [K.diya, 30] },
+  'understand-the-constitution': { main: [K.court, 66], other: [K.book, 66] },
+  'repati-mana-kashtaniki':      { main: [K.hourglass, 32], other: [K.house, 26] },
+  'future-the-biggest-fear':     { main: [K.sunrise, 100], other: [K.coins, 40] },
+  'eye':                         { main: [() => K.hills(90, 26), 90], other: [K.tree, 30], sky: 'eye' },
+  'believe-in-god':              { main: [K.temples, 82], other: [() => K.house() + at(24, 0, .8, K.house()), 50] }
+};
+const FALLBACK = { main: [() => K.hills(90, 30), 90], other: [K.tree, 30] };
+
+function scene(i, x, gy, w, slug) {
+  const S = SCENES[slug] || FALLBACK, gl = gy + 44;               // ground line
   const L = [10, x - w / 2 - 10], R = [x + w / 2 + 10, W - 10];
   const lw = L[1] - L[0], rw = R[1] - R[0];
   const big = lw >= rw ? L : R, small = lw >= rw ? R : L, bw = Math.max(lw, rw), sw = Math.min(lw, rw);
@@ -127,7 +155,7 @@ function build() {
   stops.forEach((st, i) => {
     const above = i ? stops[i - 1].getBoundingClientRect().bottom : feat.bottom;
     const gy = (above + st.getBoundingClientRect().top) / 2 + scrollY;
-    html += `<g class="dk" data-y="${gy}">${scene(i, cx(gy), gy, wd(gy))}</g>`;
+    html += `<g class="dk" data-y="${gy}">${scene(i, cx(gy), gy, wd(gy), st.dataset.slug)}</g>`;
     const top = st.getBoundingClientRect().top + scrollY, li = st.getBoundingClientRect();
     docks.push({ y: top - 38, el: st });
     const fx = cx(top - 10) - li.left; st.style.setProperty('--fx', fx.toFixed(0) + 'px'); st.style.setProperty('--dx', (fx > li.width / 2 ? -1 : 1) * 26 + 'px');

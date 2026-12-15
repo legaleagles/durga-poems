@@ -5,6 +5,7 @@ from poems import POEMS
 BASE = "https://durga.pedagopu.com"
 NAME = "Durga Sankar Pedagopu"
 SHORT = "Durga Pedagopu"
+TE_NAME = "దుర్గ శంకర్ పెదగోపు"
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-13"
 SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
@@ -29,7 +30,7 @@ def first_lines(p, n=2):
 
 
 PERSON = {"@type": "Person", "@id": BASE + "/#durga", "name": NAME,
-          "alternateName": [SHORT, "Durga Sankar", "Pedagopu Durga Sankar"],
+          "alternateName": [SHORT, "Durga Sankar", "Pedagopu Durga Sankar", TE_NAME],
           "url": BASE + "/about.html", "description": "Poet writing in English and Telugu, from Hyderabad, India.",
           "knowsLanguage": ["English", "Telugu"], "homeLocation": {"@type": "Place", "name": "Hyderabad, India"},
           "image": BASE + "/images/share-card.jpg"}
@@ -84,7 +85,7 @@ NIB_SMALL = '<svg class="nib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3
 os.makedirs(f"{OUT}/poems", exist_ok=True)
 for i, p in enumerate(POEMS):
     url = f"{BASE}/poems/{p['slug']}.html"
-    img = f"{BASE}/images/{p['img'][0]}.jpg"
+    img = f"{BASE}/images/{p['img'][0]}.jpg" if p['img'] else f"{BASE}/images/share-card.jpg"
     te = p["lang"] == "te"
     lang_word = "Telugu" if te else "English"
     t_disp = p["title"] + (f" ({p['sub']})" if te and p.get("sub") else "")
@@ -150,10 +151,7 @@ for i, p in enumerate(POEMS):
 <button class="btn" id="copy" type="button" data-url="{url}">Copy link</button>
 </div>
 </article>
-<section class="orig">
-<h2>As first shared</h2>
-{imgs}
-</section>
+{f'<section class="orig"><h2>As first shared</h2>{imgs}</section>' if imgs else ''}
 <a class="follow" href="{nxt['slug']}.html"><small>Follow the river to the next poem</small><span class="{tcls(nxt)}">{E(nxt['title'])} →</span></a>
 <p class="back"><a href="{prev['slug']}.html">← {E(prev['title'])}</a> · <a href="../index.html">All poems</a></p>
 </main>
@@ -177,7 +175,7 @@ cards = ""
 for n, p in enumerate(POEMS):
     te = p["lang"] == "te"
     fl = "<br>".join(E(l) for l in first_lines(p))
-    cards += f"""<li class="stop"><a class="card" href="poems/{p['slug']}.html">
+    cards += f"""<li class="stop" data-slug="{p['slug']}"><a class="card" href="poems/{p['slug']}.html">
 <span class="lg">{'తెలుగు' if te else 'English'}</span>
 <h3 class="{'te' if te else ''}">{E(p['title'])}</h3>
 {f'<span class="s">{E(p["sub"])}</span>' if p.get('sub') else ''}
@@ -241,6 +239,7 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 <div class="halo">
 <h1>Bleeding Ink</h1>
 <p class="by">Poems by <b>{NAME}</b></p>
+<p class="te">{TE_NAME}</p>
 <p class="te">ఇంగ్లీష్ మరియు తెలుగు కవితలు · Poems in English &amp; Telugu</p>
 </div>
 </header>
@@ -330,7 +329,7 @@ about = head(f"About {NAME} ({SHORT}) — poet, English & Telugu",
 </style>
 <main class="ab">
 <h1>{NAME}</h1>
-<p class="aka">Also written as {SHORT} · Poet · Hyderabad, India</p>
+<p class="aka">Also written as {SHORT} · <span class="te">{TE_NAME}</span> · Poet · Hyderabad, India</p>
 <p>{NAME} writes poetry in English and Telugu. His poems ask questions — of faith and of power, of the Constitution and of ourselves, and of what we have done with the world we were given.</p>
 <p>An engineer by profession and a student of law, he writes the way he thinks: by questioning. His poems are collected here under the name <a href="index.html">Bleeding Ink</a>.</p>
 <h2>Poems</h2>
