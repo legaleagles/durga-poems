@@ -1,6 +1,7 @@
 """Builds the Bleeding Ink site. Edit poems.py, then run: python3 build.py"""
 import html, json, os, urllib.parse
 from poems import POEMS
+from ratings import DIMS, R
 
 BASE = "https://durga.pedagopu.com"
 NAME = "Durga Sankar Pedagopu"
@@ -18,6 +19,17 @@ def stanzas(text):
         lines = [f"<em>{E(l[1:])}</em>" if l.startswith("_") else E(l) for l in block.split("\n")]
         out.append("<p>" + "<br>".join(lines) + "</p>")
     return "\n".join(out)
+
+
+def dots(n):
+    return "".join(f'<i class="{"on" if k < n else ""}"></i>' for k in range(5))
+
+
+def profile(slug):
+    sc, note = R[slug]
+    rows = "".join(f'<div class="row"><span class="k">{d}</span><span class="dots" role="img" aria-label="{n} of 5">{dots(n)}</span></div>' for (d, _), n in zip(DIMS, sc))
+    return f'''<section class="prof"><h2>Poem profile</h2><div class="rows">{rows}</div><p class="pnote">{E(note)}</p>
+<p class="byai">An honest reading by Claude (AI) — one critic’s view, not a final word. <a href="../about.html#profile">How it works</a></p></section>'''
 
 
 def plain(text):
@@ -133,6 +145,10 @@ for i, p in enumerate(POEMS):
 .follow span{{display:block;font-size:clamp(26px,6.5vw,34px);font-weight:600;line-height:1.3;margin-top:4px}}
 .follow:hover span,.follow:focus-visible span{{color:var(--pen)}}
 .back{{text-align:center;margin:6px 0 0;font-size:16px}}
+.prof{{width:min(460px,calc(100% - 44px));margin:46px auto 0;padding:22px 24px;border:1px solid var(--line);background:var(--card)}}
+.prof h2{{font-size:22px;text-align:center;margin-bottom:14px}}
+.pnote{{font-style:italic;margin:16px 0 8px;font-size:17px;line-height:1.5}}
+.byai{{color:var(--muted);font-size:14px;margin:0}}
 .back a{{color:var(--muted)}}
 </style>
 <main>
@@ -151,6 +167,7 @@ for i, p in enumerate(POEMS):
 <button class="btn" id="copy" type="button" data-url="{url}">Copy link</button>
 </div>
 </article>
+{profile(p['slug'])}
 {f'<section class="orig"><h2>As first shared</h2>{imgs}</section>' if imgs else ''}
 <a class="follow" href="{nxt['slug']}.html"><small>Follow the river to the next poem</small><span class="{tcls(nxt)}">{E(nxt['title'])} →</span></a>
 <p class="back"><a href="{prev['slug']}.html">← {E(prev['title'])}</a> · <a href="../index.html">All poems</a></p>
@@ -309,6 +326,17 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 open(f"{OUT}/index.html", "w").write(home)
 
 # ---------------- about ----------------
+avg = [sum(R[p['slug']][0][i] for p in POEMS) / len(POEMS) for i in range(5)]
+order_d = sorted(range(5), key=lambda i: -avg[i])
+top3 = sorted(POEMS, key=lambda p: -sum(R[p['slug']][0]))[:3]
+bars = "".join(f'<div class="bar"><span class="k">{DIMS[i][0]}</span><span class="track"><b style="width:{avg[i] / 5 * 100:.0f}%"></b></span><span class="v">{avg[i]:.1f}</span><small>{DIMS[i][1]}</small></div>' for i in range(5))
+about_profile = f'''<h2 id="profile">Poetic profile</h2>
+<p>Every poem here carries a short “poem profile”: an honest reading on five dimensions, each from 1 to 5. Across all {len(POEMS)} poems, the averages look like this:</p>
+<div class="bars">{bars}</div>
+<p><b>Strongest:</b> {DIMS[order_d[0]][0].lower()} and {DIMS[order_d[1]][0].lower()} — these poems go far in thought and their endings land. <b>Signature move:</b> a closing turn that reframes everything before it. <b>Growing edge:</b> {DIMS[order_d[-1]][0].lower()} — some poems state their idea where a picture would hit harder.</p>
+<p><b>Highest-rated so far:</b> {", ".join(f'<a href="poems/{p["slug"]}.html" class="{"te" if p["lang"] == "te" else ""}">{E(p["title"])}</a>' for p in top3)}.</p>
+<p class="muted"><i>These readings are by Claude (AI) — one critic’s view, not a final word. Readers’ own ratings will sit beside them.</i></p>'''
+
 about_url = BASE + "/about.html"
 plist = "".join(f'<li><a href="poems/{p["slug"]}.html" class="{"te" if p["lang"]=="te" else ""}">{E(p["title"])}</a>{f" <i>— {E(p['sub'])}</i>" if p.get("sub") else ""}</li>' for p in POEMS)
 about = head(f"About {NAME} ({SHORT}) — poet, English & Telugu",
@@ -326,12 +354,21 @@ about = head(f"About {NAME} ({SHORT}) — poet, English & Telugu",
 .ab h2{{font-size:26px;margin-top:38px}}
 .ab ul{{padding-left:20px;font-size:19px}}
 .ab li{{margin:6px 0}}
+.bars{{margin:18px 0}}
+.bar{{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:4px 10px;align-items:center;margin:10px 0}}
+.bar .k{{font-weight:600}}
+.track{{height:10px;border-radius:5px;background:var(--line);overflow:hidden}}
+.track b{{display:block;height:100%;background:var(--pen);border-radius:5px}}
+.bar .v{{text-align:right;color:var(--pen);font-weight:600}}
+.bar small{{grid-column:1/-1;color:var(--muted);font-size:14px;margin-top:-4px}}
+.muted{{color:var(--muted)}}
 </style>
 <main class="ab">
 <h1>{NAME}</h1>
 <p class="aka">Also written as {SHORT} · <span class="te">{TE_NAME}</span> · Poet · Hyderabad, India</p>
 <p>{NAME} writes poetry in English and Telugu. His poems ask questions — of faith and of power, of the Constitution and of ourselves, and of what we have done with the world we were given.</p>
 <p>An engineer by profession and a student of law, he writes the way he thinks: by questioning. His poems are collected here under the name <a href="index.html">Bleeding Ink</a>.</p>
+{about_profile}
 <h2>Poems</h2>
 <ul>{plist}</ul>
 <h2>Find Durga online</h2>

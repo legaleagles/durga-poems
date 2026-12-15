@@ -345,7 +345,7 @@ Everyone carries their own perceptions
 and preferences; what is seen is
 not always what is real
 """),
- dict(slug='believe-in-god', lang='en', title='Believe in God', img=['believe-in-god'], text="""
+ dict(slug='believe-in-god', lang='en', title='Religion Needs You', img=['believe-in-god'], text="""
 Believe in God,
 Surrender to God.
 Religion needs God to control you.

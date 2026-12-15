@@ -29,3 +29,8 @@ footer{position:relative;z-index:2;background:var(--bg)}
 footer .fname{color:var(--ink);font-weight:600;text-decoration:none;font-size:17px}
 h3{margin:0}
 footer .soc{display:inline-block;margin:6px 0}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:17px}
+.dots{display:inline-flex;gap:6px}
+.dots i{width:13px;height:16px;border:1.5px solid var(--pen);border-radius:50% 50% 50% 50%/40% 40% 60% 60%;opacity:.7}
+.dots i.on{background:var(--pen);opacity:1}
