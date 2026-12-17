@@ -77,6 +77,13 @@ Object.assign(K, {
     `<path fill="var(--pen)" d="M-2 -2 Q0 -4 2 -2 Z"><animate attributeName="d" values="M-2 -2 Q0 -4 2 -2 Z;M-9 -2 Q0 -14 9 -2 Z" dur="5s" repeatCount="indefinite"/></path>` + d('M0 -24 V-4').replace('class="d"', 'class="d" stroke-dasharray="2 3"'),
   scales: () => d('M0 0 V-44 M-8 0 H8') + `<g>${sway(6, 4, 0, -44)}` + d('M-26 -44 H26') + d('M-26 -44 L-34 -26 M-26 -44 L-18 -26 M26 -44 L18 -26 M26 -44 L34 -26') + d('M-36 -26 Q-26 -18 -16 -26 Z M16 -26 Q26 -18 36 -26 Z', 1) + '</g>' + circ(0, -47, 3, 1),
   coins: () => { let s = ''; for (let i = 0; i < 5; i++) s += `<ellipse class="d" fill="var(--card)" cx="0" cy="${-3 - i * 5}" rx="11" ry="3.5"/>`; for (let i = 0; i < 3; i++) s += `<ellipse class="d" fill="var(--card)" cx="22" cy="${-3 - i * 5}" rx="11" ry="3.5"/>`; return s; },
+  pylon: () => d('M-12 0 L0 -60 L12 0 M-8 -18 H8 M-5 -34 H5 M-10 -10 L6 -26 M10 -10 L-6 -26 M-18 -44 H18 M-14 -52 H14') +
+    d('M-18 -44 Q-50 -34 -80 -44 M18 -44 Q50 -34 80 -44').replace('class="d"', 'class="d" opacity=".6"') + `<g>${anim('opacity', '.2;1;.2', 1.4)}` + ink('M-2 -66 l4 -8 -1 6 4 0 -5 9 1 -6z') + '</g>',
+  dam: w => { const h = w / 2 + 12; let s = `<rect class="d" fill="var(--card)" x="${-h}" y="-12" width="${2 * h}" height="24"/>`;
+    for (let i = 0; i < 3; i++) { const gx = -h + 8 + i * ((2 * h - 22) / 2); s += `<rect class="d" x="${gx.toFixed(1)}" y="-6" width="8" height="13"/>`; }
+    s += d(`M${-h - 8} -12 H${h + 8} M${-h - 8} -16 H${h + 8}`);
+    for (let i = 0; i < 3; i++) s += `<path class="d" stroke-dasharray="3 5" d="M${-6 + i * 6} 13 V30" opacity=".7"><animate attributeName="stroke-dashoffset" values="0;-16" dur="1.6s" repeatCount="indefinite"/></path>`;
+    return s; },
   sunrise: () => { let s = ''; for (let i = 0; i < 7; i++) { const a = Math.PI + (i + .5) * Math.PI / 7; s += d(`M${(Math.cos(a) * 20).toFixed(1)} ${(Math.sin(a) * 20).toFixed(1)} L${(Math.cos(a) * 28).toFixed(1)} ${(Math.sin(a) * 28).toFixed(1)}`); }
     return `<g>${anim('opacity', '.4;1;.4', 4)}${s}</g>` + d('M-15 0 A15 15 0 0 1 15 0 Z', 1) + d('M-50 0 Q-30 -14 -14 -2 M14 -2 Q30 -14 50 0'); }
 });
@@ -90,6 +97,7 @@ const SCENES = {
   'if-i-believe-in-god':         { main: [K.temple, 50], other: [K.diya, 30] },
   'vidyarthula-poratam':         { main: [K.college, 86], other: [K.books, 30] },
   'i-must-be-god':               { main: [K.bigTree, 64], other: [K.tree, 30], sky: 'birds' },
+  'i-am-the-endless-ocean':      { main: [K.pylon, 60], other: [() => K.city(), 76], dam: true },
   'not-for-yourself':            { main: [K.cup, 48], other: [K.tree, 30] },
   'andaru-rajulaite':            { main: [K.fort, 92], other: [() => K.crowd(3), 36] },
   'the-destroyers-song':         { main: [K.factory, 70], other: [K.tree, 30], sky: 'birds' },
@@ -124,6 +132,7 @@ function scene(i, x, gy, w, slug) {
     s += at(ocx, gl, os, of(), small === R && of === K.cow);
     if (S.extra === 'calf' && sw > 70) s += at(ocx + 26 * os * (small === L ? -1 : 1), gl, os * .62, K.cow(), small === R);
   }
+  if (S.dam) s += at(x, gy + 16, 1, K.dam(w));
   if (S.sky === 'birds') s += at(x, gy - 46, 1, K.birds());
   if (S.sky === 'eclipse') s += at((big[0] + big[1]) / 2 + 18, gy - 34, cl(bw / 110, .6, 1), K.eclipse());
   if (S.sky === 'eye') s += at((big[0] + big[1]) / 2, gy - 10, cl(bw / 100, .5, 1), K.eyeSun());

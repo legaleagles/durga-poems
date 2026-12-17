@@ -13,6 +13,7 @@ R = {
  "if-i-believe-in-god": ((2, 5, 4, 5, 4), "Ten questions on one refrain, and the last one turns faith back on the self."),
  "vidyarthula-poratam": ((4, 4, 4, 4, 4), "The opening parallel — higher education versus higher masters — carries the whole poem."),
  "i-must-be-god": ((4, 4, 3, 5, 4), "The reversal at the end lands hard; the middle lists the tree’s gifts a little too evenly."),
+ "i-am-the-endless-ocean": ((5, 4, 4, 5, 4), "Opens and closes on the same line — first a boast, then a confession. A river ‘held without bail’ at the dam is a picture only a law student would draw."),
  "not-for-yourself": ((3, 5, 4, 4, 4), "“Like a cup emptied, you can hold the rain” — a quiet, wise image of humility."),
  "andaru-rajulaite": ((3, 4, 4, 4, 4), "The ఆశ / ఆశయం wordplay carries the argument from hope to aspiration."),
  "the-destroyers-song": ((3, 3, 4, 3, 3), "Strong mirrored form; the human half names its charges rather than showing them."),

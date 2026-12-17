@@ -178,6 +178,61 @@ _I must be God but people call me
 _Tree and they pledge to save me.
 _I am the one saving them.
 """),
+ dict(slug='i-am-the-endless-ocean', lang='en', title='I Am the Endless Ocean', ded='Sphoorthi Oum', date='17 December 2026', img=['endless-ocean-1', 'endless-ocean-2'], text="""
+_I am the endless ocean.
+I spread all over the Earth —
+the land you live on
+is just a rock floating in me.
+
+Life on Earth began in me;
+the blood in you still carries my salt.
+
+The waves you see are my breath.
+
+I grew so vast, there was nowhere left to go
+but up —
+so I sat on the wind
+and travelled around the world.
+
+The clouds you see in the sky are my artwork.
+The lightning you see is my smile.
+The thunder you hear is my roar.
+
+I jump down wherever I please
+and rush home to myself,
+making rivers,
+feeding every life on the way.
+
+I thought I was endless.
+I thought nothing could hold me.
+
+Then you came.
+You lived on me,
+you learned my nature —
+my strengths, my weaknesses.
+
+You divided me into seas.
+You learned to travel in me, on me, above me.
+You took my children in your nets.
+
+On my way home
+you stopped me at the dam,
+held me for later use —
+no charge, no hearing, no bail.
+
+You forced me to light your cities.
+You forced me to climb to higher ground.
+You poured your sewers into my rivers
+and your poison into my sea.
+
+And you called it
+intelligence.
+Development.
+
+_I am the endless ocean.
+_Yet I am too tiny
+_before human greed.
+"""),
  dict(slug='not-for-yourself', lang='en', title='Not For Yourself', img=['not-for-yourself'], text="""
 You are not missed —
 You are not scarce.
