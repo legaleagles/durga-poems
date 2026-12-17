@@ -178,7 +178,7 @@ _I must be God but people call me
 _Tree and they pledge to save me.
 _I am the one saving them.
 """),
- dict(slug='i-am-the-endless-ocean', lang='en', title='I Am the Endless Ocean', ded='Sphoorthi Oum', date='17 December 2026', img=['endless-ocean-1', 'endless-ocean-2'], text="""
+ dict(slug='i-am-the-endless-ocean', lang='en', title='Sagara Ghosha', te_title='సాగర ఘోష', sub='I Am the Endless Ocean', ded='Sphoorthi Oum', date='17 December 2026', img=['endless-ocean-1', 'endless-ocean-2'], text="""
 _I am the endless ocean.
 I spread all over the Earth —
 the land you live on
