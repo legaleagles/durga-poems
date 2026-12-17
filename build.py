@@ -10,6 +10,8 @@ SHORT = "Durga Pedagopu"
 TE_NAME = "దుర్గ శంకర్ పెదగోపు"
 OUT = os.path.dirname(os.path.abspath(__file__))
 TODAY = "2026-12-13"
+VOTES_API = "https://lawsticker-backend-494996217030.europe-west1.run.app/api/poem-votes"
+THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H18a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 16.8 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
 SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
 E = html.escape
 
@@ -158,6 +160,15 @@ for i, p in enumerate(POEMS):
 .hand img{{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 18px rgb(0 0 0/.16)}}
 .hand figcaption{{text-align:center;font-size:15px;color:var(--muted);margin-top:8px}}
 .drafts img{{opacity:.95}}
+.votes{{margin:30px auto 0;text-align:center}}
+.vq{{margin:0 0 10px;color:var(--muted);font-style:italic;font-size:17px}}
+.vb{{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;margin:0 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}}
+.vb svg{{width:20px;height:20px;color:var(--pen)}}
+.vb.dn svg{{transform:rotate(180deg)}}
+.vb[aria-pressed=true]{{border-color:var(--pen);background:var(--pen);color:var(--bg)}}
+.vb[aria-pressed=true] svg{{color:var(--bg)}}
+.vb:focus-visible{{outline:3px solid var(--pen);outline-offset:3px}}
+.vmsg{{min-height:1.2em;font-size:14px;color:var(--muted);margin:8px 0 0}}
 .prof{{width:min(460px,calc(100% - 44px));margin:46px auto 0;padding:22px 24px;border:1px solid var(--line);background:var(--card)}}
 .prof h2{{font-size:22px;text-align:center;margin-bottom:14px}}
 .pnote{{font-style:italic;margin:16px 0 8px;font-size:17px;line-height:1.5}}
@@ -179,6 +190,12 @@ for i, p in enumerate(POEMS):
 <a class="btn fill" href="{E(wa)}" target="_blank" rel="noopener">Share on WhatsApp</a>
 <button class="btn" id="copy" type="button" data-url="{url}">Copy link</button>
 </div>
+<div class="votes" id="votes" data-slug="{p['slug']}" hidden>
+<p class="vq">Did this poem speak to you?</p>
+<button type="button" class="vb" data-v="like" aria-pressed="false">{THUMB}<span class="vl">Like</span> <b>0</b></button>
+<button type="button" class="vb dn" data-v="dislike" aria-pressed="false">{THUMB}<span class="vl">Dislike</span> <b>0</b></button>
+<p class="vmsg" id="vmsg" aria-live="polite"></p>
+</div>
 </article>
 {hand_html}{draft_html}{profile(p['slug'])}{f'<section class="orig"><h2>Designed image for sharing</h2><p class="hnote">Made later from the written poem, to share on WhatsApp and social media.</p>{imgs}</section>' if imgs else ''}
 <a class="follow" href="{nxt['slug']}.html"><small>Follow the river to the next poem</small><span class="{tcls(nxt)}">{E(nxt['title'])} →</span></a>
@@ -193,6 +210,19 @@ if('IntersectionObserver' in window){{const io=new IntersectionObserver(es=>{{fo
 const ink=document.getElementById('ink'),drop=document.getElementById('drop');
 function prog(){{const h=document.documentElement.scrollHeight-innerHeight;const f=h>0?Math.min(1,scrollY/h):1;ink.style.transform='scaleY('+f+')';drop.style.top=(f*100)+'%'}}
 addEventListener('scroll',prog,{{passive:true}});addEventListener('resize',prog);prog();
+const box=document.getElementById('votes'),slug=box.dataset.slug,API='{VOTES_API}',K='pv:'+slug,msg=document.getElementById('vmsg');
+const btn={{like:box.querySelector('[data-v=like]'),dislike:box.querySelector('[data-v=dislike]')}};
+let mine=null,counts={{like:0,dislike:0}},busy=false;
+try{{mine=localStorage.getItem(K)}}catch(e){{}}
+if(mine!=='like'&&mine!=='dislike')mine=null;
+function show(){{for(const k of ['like','dislike']){{btn[k].querySelector('b').textContent=String(counts[k]||0);btn[k].setAttribute('aria-pressed',String(mine===k))}}}}
+fetch(API).then(r=>r.json()).then(d=>{{if(!d.ok)return;const c=(d.poems||{{}})[slug];if(c)counts={{like:+c.like||0,dislike:+c.dislike||0}};show();box.hidden=false}}).catch(()=>{{}});
+for(const k of ['like','dislike'])btn[k].addEventListener('click',async()=>{{
+ if(busy)return;busy=true;const prev=mine,next=mine===k?null:k,old={{...counts}};
+ if(prev)counts[prev]=Math.max(0,counts[prev]-1);if(next)counts[next]=(counts[next]||0)+1;mine=next;show();msg.textContent='';
+ try{{const r=await fetch(API,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{slug,vote:next,prev}})}});const d=await r.json();if(!d.ok)throw new Error(d.error||'x');counts={{like:+d.counts.like||0,dislike:+d.counts.dislike||0}};try{{next?localStorage.setItem(K,next):localStorage.removeItem(K)}}catch(e){{}};show();msg.textContent=next?'Thank you!':''}}
+ catch(e){{counts=old;mine=prev;show();msg.textContent='Could not save your vote — please try again.'}}
+ busy=false}});
 }}</script>
 </body>
 </html>
@@ -205,7 +235,7 @@ for n, p in enumerate(POEMS):
     te = p["lang"] == "te"
     fl = "<br>".join(E(l) for l in first_lines(p))
     cards += f"""<li class="stop" data-slug="{p['slug']}"><a class="card" href="poems/{p['slug']}.html">
-<span class="lg">{'తెలుగు' if te else 'English'}{' · ✍ handwritten original' if p['slug'] in HAND else ''}</span>
+<span class="lg"><span class="vc" data-s="{p['slug']}"></span>{'తెలుగు' if te else 'English'}{' · ✍ handwritten original' if p['slug'] in HAND else ''}</span>
 <h3 class="{'te' if te else ''}">{E(p['title'])}</h3>
 {f'<span class="s">{E(p["sub"])}</span>' if p.get('sub') else ''}
 <span class="fl {'te' if te else ''}">{fl}…</span>
@@ -332,6 +362,7 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 </main>
 {FOOT.replace('{up}', '')}
 <script src="river.js"></script>
+<script>{{fetch('{VOTES_API}').then(r=>r.json()).then(d=>{{if(!d.ok)return;for(const el of document.querySelectorAll('.vc')){{const c=(d.poems||{{}})[el.dataset.s];if(c&&(+c.like||+c.dislike))el.textContent='👍 '+(+c.like||0)+'  👎 '+(+c.dislike||0)+' · '}}}}).catch(()=>{{}})}}</script>
 </body>
 </html>
 """
