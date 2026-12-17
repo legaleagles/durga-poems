@@ -266,7 +266,7 @@
 </section>
 </main>
 <footer><a class="fname" href="about.html">Durga Sankar Pedagopu</a><br><span class="soc"><a href="https://www.linkedin.com/in/durgapedagopu-pmp" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://www.instagram.com/durgapedagopu/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.threads.com/@durgapedagopu" rel="me noopener" target="_blank">Threads</a></span><br>© 2026 · All poems are his original work.<br>Share them freely — with his name.</footer>
-<script src="river.js"></script>
+<script src="scenes.js"></script><script src="river.js"></script>
 <script>{fetch('https://lawsticker-backend-494996217030.europe-west1.run.app/api/poem-votes').then(r=>r.json()).then(d=>{if(!d.ok)return;for(const el of document.querySelectorAll('.vc')){const c=(d.poems||{})[el.dataset.s];if(c&&(+c.like||+c.dislike))el.textContent='👍 '+(+c.like||0)+'  👎 '+(+c.dislike||0)+' · '}}).catch(()=>{})}</script>
 </body>
 </html>

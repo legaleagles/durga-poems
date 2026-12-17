@@ -127,7 +127,7 @@ for i, p in enumerate(POEMS):
 <div class="inkline" aria-hidden="true"><i id="ink"></i><b id="drop"></b></div>
 <header class="top"><a href="../index.html">{NIB_SMALL}Bleeding Ink</a><a class="muted" href="../about.html">{NAME}</a></header>
 <style>
-.poem{{padding:30px 22px 8px;max-width:680px;margin:0 auto;text-align:center}}
+.poem{{padding:14px 22px 8px;max-width:680px;margin:0 auto;text-align:center}}
 .ded{{color:var(--muted);font-style:italic;font-size:16px;margin:0 0 6px}}
 .poem h1{{font-size:clamp(36px,9vw,54px)}}
 .poem h1.te{{font-size:clamp(32px,8vw,46px);line-height:1.35}}
@@ -177,6 +177,7 @@ for i, p in enumerate(POEMS):
 </style>
 <main>
 <article class="poem">
+<svg class="vig" id="vig" data-slug="{p['slug']}" viewBox="0 0 360 170" aria-hidden="true"></svg>
 {f'<p class="ded">{E(p["ded"])}</p>' if p.get("ded") else ''}
 <h1 class="{tcls(p)}">{E(p['title'])}</h1>
 {f'<p class="sub te">{E(p["te_title"])}</p>' if p.get("te_title") else ''}{f'<p class="sub">{E(p["sub"])}</p>' if p.get("sub") else ''}
@@ -202,6 +203,7 @@ for i, p in enumerate(POEMS):
 <p class="back"><a href="{prev['slug']}.html">← {E(prev['title'])}</a> · <a href="../index.html">All poems</a></p>
 </main>
 {FOOT.replace('{up}', '../')}
+<script src="../scenes.js"></script><script src="../vignette.js"></script>
 <script>{{
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}}catch(e){{b.textContent=b.dataset.url}}}});
@@ -361,7 +363,7 @@ home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
 </section>
 </main>
 {FOOT.replace('{up}', '')}
-<script src="river.js"></script>
+<script src="scenes.js"></script><script src="river.js"></script>
 <script>{{fetch('{VOTES_API}').then(r=>r.json()).then(d=>{{if(!d.ok)return;for(const el of document.querySelectorAll('.vc')){{const c=(d.poems||{{}})[el.dataset.s];if(c&&(+c.like||+c.dislike))el.textContent='👍 '+(+c.like||0)+'  👎 '+(+c.dislike||0)+' · '}}}}).catch(()=>{{}})}}</script>
 </body>
 </html>

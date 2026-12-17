@@ -30,7 +30,7 @@
 <div class="inkline" aria-hidden="true"><i id="ink"></i><b id="drop"></b></div>
 <header class="top"><a href="../index.html"><svg class="nib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3 2h18v6l-4 12l-5 10l-5-10l-4-12z" fill="currentColor"/><path d="M12 29V15" stroke="var(--bg)" stroke-width="1.4"/><circle cx="12" cy="13" r="2.2" fill="var(--bg)"/></svg>Bleeding Ink</a><a class="muted" href="../about.html">Durga Sankar Pedagopu</a></header>
 <style>
-.poem{padding:30px 22px 8px;max-width:680px;margin:0 auto;text-align:center}
+.poem{padding:14px 22px 8px;max-width:680px;margin:0 auto;text-align:center}
 .ded{color:var(--muted);font-style:italic;font-size:16px;margin:0 0 6px}
 .poem h1{font-size:clamp(36px,9vw,54px)}
 .poem h1.te{font-size:clamp(32px,8vw,46px);line-height:1.35}
@@ -80,6 +80,7 @@
 </style>
 <main>
 <article class="poem">
+<svg class="vig" id="vig" data-slug="republic-day" viewBox="0 0 360 170" aria-hidden="true"></svg>
 
 <h1 class="">Republic Day</h1>
 
@@ -110,6 +111,7 @@
 <p class="back"><a href="naivedyam.html">← Naivedyam</a> · <a href="../index.html">All poems</a></p>
 </main>
 <footer><a class="fname" href="../about.html">Durga Sankar Pedagopu</a><br><span class="soc"><a href="https://www.linkedin.com/in/durgapedagopu-pmp" rel="me noopener" target="_blank">LinkedIn</a> · <a href="https://www.instagram.com/durgapedagopu/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.threads.com/@durgapedagopu" rel="me noopener" target="_blank">Threads</a></span><br>© 2026 · All poems are his original work.<br>Share them freely — with his name.</footer>
+<script src="../scenes.js"></script><script src="../vignette.js"></script>
 <script>{
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}catch(e){b.textContent=b.dataset.url}});
