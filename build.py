@@ -2,6 +2,7 @@
 import html, json, os, urllib.parse
 from poems import POEMS
 from ratings import DIMS, R
+from handwritten import HAND, DRAFTS
 
 BASE = "https://durga.pedagopu.com"
 NAME = "Durga Sankar Pedagopu"
@@ -97,7 +98,9 @@ NIB_SMALL = '<svg class="nib" viewBox="0 0 24 32" aria-hidden="true"><path d="M3
 os.makedirs(f"{OUT}/poems", exist_ok=True)
 for i, p in enumerate(POEMS):
     url = f"{BASE}/poems/{p['slug']}.html"
-    img = f"{BASE}/images/{p['img'][0]}.jpg" if p['img'] else f"{BASE}/images/share-card.jpg"
+    hand = HAND.get(p['slug'], []); drafts = DRAFTS.get(p['slug'], [])
+    first = (p['img'] or [h[0] for h in hand] or ['share-card'])[0]
+    img = f"{BASE}/images/{first}.jpg"
     te = p["lang"] == "te"
     lang_word = "Telugu" if te else "English"
     t_disp = p["title"] + (f" ({p['sub']})" if te and p.get("sub") else "")
@@ -113,6 +116,9 @@ for i, p in enumerate(POEMS):
     prev = POEMS[i - 1]
     share = f"“{p['title']}” — a poem by {NAME}\n{url}"
     wa = "https://wa.me/?text=" + urllib.parse.quote(share)
+    fig = lambda k, cap: f'<figure><img src="../images/{k}.jpg" alt="{E(p["title"])} — handwritten by {NAME}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
+    hand_html = (f'<section class="hand"><h2>✍ In Durga’s own handwriting</h2><p class="hnote">This poem was first written by hand in his notebook. The typed text above is copied from these pages.</p>{"".join(fig(k, c) for k, c in hand)}</section>') if hand else ''
+    draft_html = (f'<section class="hand drafts"><h2>How this poem grew on paper</h2><p class="hnote">Earlier drafts — crossings-out and all — before the final version.</p>{"".join(fig(k, c) for k, c in drafts)}</section>') if drafts else ''
     imgs = "".join(f'<img src="../images/{k}.jpg" alt="{E(p["title"])} by {NAME}{" — handwritten original" if "handwritten" in k else ""}" loading="lazy" decoding="async">' for k in p["img"])
     tcls = lambda q: "te" if q["lang"] == "te" else ""
     page = head(title, desc, url, img, p["lang"], ld, search, 1) + f"""<body class="poempage">
@@ -145,6 +151,13 @@ for i, p in enumerate(POEMS):
 .follow span{{display:block;font-size:clamp(26px,6.5vw,34px);font-weight:600;line-height:1.3;margin-top:4px}}
 .follow:hover span,.follow:focus-visible span{{color:var(--pen)}}
 .back{{text-align:center;margin:6px 0 0;font-size:16px}}
+.hand{{max-width:680px;margin:50px auto 0;padding:0 22px}}
+.hand h2{{font-size:24px;text-align:center;margin-bottom:6px}}
+.hnote{{text-align:center;color:var(--muted);font-style:italic;font-size:16px;margin:0 0 18px}}
+.hand figure,.orig figure{{margin:0 0 22px}}
+.hand img{{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 3px 18px rgb(0 0 0/.16)}}
+.hand figcaption{{text-align:center;font-size:15px;color:var(--muted);margin-top:8px}}
+.drafts img{{opacity:.95}}
 .prof{{width:min(460px,calc(100% - 44px));margin:46px auto 0;padding:22px 24px;border:1px solid var(--line);background:var(--card)}}
 .prof h2{{font-size:22px;text-align:center;margin-bottom:14px}}
 .pnote{{font-style:italic;margin:16px 0 8px;font-size:17px;line-height:1.5}}
@@ -167,8 +180,7 @@ for i, p in enumerate(POEMS):
 <button class="btn" id="copy" type="button" data-url="{url}">Copy link</button>
 </div>
 </article>
-{profile(p['slug'])}
-{f'<section class="orig"><h2>As first shared</h2>{imgs}</section>' if imgs else ''}
+{hand_html}{draft_html}{profile(p['slug'])}{f'<section class="orig"><h2>Designed image for sharing</h2><p class="hnote">Made later from the written poem, to share on WhatsApp and social media.</p>{imgs}</section>' if imgs else ''}
 <a class="follow" href="{nxt['slug']}.html"><small>Follow the river to the next poem</small><span class="{tcls(nxt)}">{E(nxt['title'])} →</span></a>
 <p class="back"><a href="{prev['slug']}.html">← {E(prev['title'])}</a> · <a href="../index.html">All poems</a></p>
 </main>
@@ -193,7 +205,7 @@ for n, p in enumerate(POEMS):
     te = p["lang"] == "te"
     fl = "<br>".join(E(l) for l in first_lines(p))
     cards += f"""<li class="stop" data-slug="{p['slug']}"><a class="card" href="poems/{p['slug']}.html">
-<span class="lg">{'తెలుగు' if te else 'English'}</span>
+<span class="lg">{'తెలుగు' if te else 'English'}{' · ✍ handwritten original' if p['slug'] in HAND else ''}</span>
 <h3 class="{'te' if te else ''}">{E(p['title'])}</h3>
 {f'<span class="s">{E(p["sub"])}</span>' if p.get('sub') else ''}
 <span class="fl {'te' if te else ''}">{fl}…</span>
@@ -368,6 +380,7 @@ about = head(f"About {NAME} ({SHORT}) — poet, English & Telugu",
 <p class="aka">Also written as {SHORT} · <span class="te">{TE_NAME}</span> · Poet · Hyderabad, India</p>
 <p>{NAME} writes poetry in English and Telugu. His poems ask questions — of faith and of power, of the Constitution and of ourselves, and of what we have done with the world we were given.</p>
 <p>An engineer by profession and a student of law, he writes the way he thinks: by questioning. His poems are collected here under the name <a href="index.html">Bleeding Ink</a>.</p>
+<p>He writes his poems by hand first, in a spiral notebook, often under the heading <i>Sphoorthi Oum</i>. Wherever a handwritten page survives, it is shown on that poem’s page — marked <b>✍ handwritten original</b> — along with earlier drafts where he kept them. The designed poem images shared on social media were made later, from the written poems.</p>
 {about_profile}
 <h2>Poems</h2>
 <ul>{plist}</ul>
@@ -392,7 +405,10 @@ for u, pr in urls:
     imgs = ""
     for p in POEMS:
         if u.endswith(p["slug"] + ".html"):
-            imgs = "".join(f"<image:image><image:loc>{BASE}/images/{k}.jpg</image:loc></image:image>" for k in p["img"])
+            fig = lambda k, cap: f'<figure><img src="../images/{k}.jpg" alt="{E(p["title"])} — handwritten by {NAME}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
+    hand_html = (f'<section class="hand"><h2>✍ In Durga’s own handwriting</h2><p class="hnote">This poem was first written by hand in his notebook. The typed text above is copied from these pages.</p>{"".join(fig(k, c) for k, c in hand)}</section>') if hand else ''
+    draft_html = (f'<section class="hand drafts"><h2>How this poem grew on paper</h2><p class="hnote">Earlier drafts — crossings-out and all — before the final version.</p>{"".join(fig(k, c) for k, c in drafts)}</section>') if drafts else ''
+    imgs = "".join(f"<image:image><image:loc>{BASE}/images/{k}.jpg</image:loc></image:image>" for k in p["img"])
     sm += f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>{imgs}</url>\n"
 open(f"{OUT}/sitemap.xml", "w").write(sm + "</urlset>\n")
 open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")

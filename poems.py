@@ -36,7 +36,7 @@ to preserve what little purity remains,
 so our next generation may inherit
 less of our sins and more of Your creation.
 """),
- dict(slug='republic-day', lang='en', title='Republic Day', img=['republic-day', 'republic-day-handwritten'], text="""
+ dict(slug='republic-day', lang='en', title='Republic Day', img=['republic-day'], text="""
 _What is a right,
 If Article 21 did not protect life and dignity?
 
@@ -65,7 +65,7 @@ If we couldn’t achieve January 26?
 నిజాన్ని ప్రశ్నించాల్సి వస్తే
 నిశ్శబ్దానికే బానిసలవుతారు.
 """),
- dict(slug='accomplices', lang='en', title='Accomplices', ded='Sphoorthi Oum', date='2 December 2026', img=['accomplices'], text="""
+ dict(slug='accomplices', lang='en', title='Accomplices', ded='Sphoorthi Oum', date='2 December 2026', img=[], text="""
 We ignore the crimes of our friends
 We ignore the crimes of our own caste.
 We ignore the crimes of those who share our faith.
@@ -178,7 +178,7 @@ _I must be God but people call me
 _Tree and they pledge to save me.
 _I am the one saving them.
 """),
- dict(slug='i-am-the-endless-ocean', lang='en', title='Sagara Ghosha', te_title='సాగర ఘోష', sub='I Am the Endless Ocean', ded='Sphoorthi Oum', date='17 December 2026', img=['endless-ocean-1', 'endless-ocean-2'], text="""
+ dict(slug='i-am-the-endless-ocean', lang='en', title='Sagara Ghosha', te_title='సాగర ఘోష', sub='I Am the Endless Ocean', ded='Sphoorthi Oum', date='17 December 2026', img=[], text="""
 _I am the endless ocean.
 I spread all over the Earth —
 the land you live on
@@ -250,7 +250,7 @@ You are not for Yourself.
 _You belong to Your remains
 _after You are missed.
 """),
- dict(slug='andaru-rajulaite', lang='te', title='అందరూ రాజులైతే…', sub='If everyone is a king…', ded='Sphoorthi Oum', date='14 February 2026', img=['andaru-rajulaite'], text="""
+ dict(slug='andaru-rajulaite', lang='te', title='అందరూ రాజులైతే…', sub='If everyone is a king…', ded='Sphoorthi Oum', date='14 February 2026', img=[], text="""
 అందరూ రాజులైతే… మరి సేవకులు ఎవరు?
 సేవకులే లేని రాజ్యంలో నాయకులు ఎందుకు?
 ప్రజా నాయకత్వంలో… ఉంటుందా ప్రజల నాయకత్వం…?
