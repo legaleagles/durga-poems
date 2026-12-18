@@ -410,14 +410,18 @@ Religion dictates your life and future generations.
 _Religion needs you — not the other way around.
 """),
  dict(slug='chutney', lang='en', title='Chutney', img=[], text="""
-Life is like our breakfast.
-
 At the beginning we eat idli with less chutney,
 unsure the chutney is sufficient
 till the last idli.
 
-Towards the end we realise
-_there is a lot of chutney,
-_but no idli.
+As we go to the last idli,
+we have plenty of chutney
+but no idlis.
+
+Similar to our life choices —
+at first we stay conservative,
+and at the end
+_we have plenty of resources
+_but nothing to spend.
 """),
 ]
