@@ -72,7 +72,13 @@ Object.assign(K, {
     for (let i = 0; i < 3; i++) s += `<path class="d" stroke-dasharray="3 5" d="M${-6 + i * 6} 13 V30" opacity=".7"><animate attributeName="stroke-dashoffset" values="0;-16" dur="1.6s" repeatCount="indefinite"/></path>`;
     return s; },
   sunrise: () => { let s = ''; for (let i = 0; i < 7; i++) { const a = Math.PI + (i + .5) * Math.PI / 7; s += d(`M${(Math.cos(a) * 20).toFixed(1)} ${(Math.sin(a) * 20).toFixed(1)} L${(Math.cos(a) * 28).toFixed(1)} ${(Math.sin(a) * 28).toFixed(1)}`); }
-    return `<g>${anim('opacity', '.4;1;.4', 4)}${s}</g>` + d('M-15 0 A15 15 0 0 1 15 0 Z', 1) + d('M-50 0 Q-30 -14 -14 -2 M14 -2 Q30 -14 50 0'); }
+    return `<g>${anim('opacity', '.4;1;.4', 4)}${s}</g>` + d('M-15 0 A15 15 0 0 1 15 0 Z', 1) + d('M-50 0 Q-30 -14 -14 -2 M14 -2 Q30 -14 50 0'); },
+  /* a breakfast plate: the idlis go one by one, the chutney bowl stays full */
+  idli: () => { let s = `<ellipse class="d" fill="var(--card)" cx="-8" cy="-5" rx="34" ry="8"/>` + `<ellipse class="d" cx="-8" cy="-5" rx="25" ry="5" opacity=".5"/>`;
+    [-27, -8, 11].forEach((x, i) => {
+      s += `<g><animate attributeName="opacity" values="1;1;${i < 2 ? 1 : 0};${i < 1 ? 1 : 0};0;1" keyTimes="0;.2;.4;.6;.85;1" dur="9s" repeatCount="indefinite"/>` + d(`M${x - 9} -6 Q${x - 9} -22 ${x} -22 Q${x + 9} -22 ${x + 9} -6 Z`, 1) + d(`M${x - 4} -16 q4 -2 8 0`) + '</g>'; });
+    s += d('M30 -16 Q30 0 40 0 Q50 0 50 -16 Z', 1) + `<ellipse fill="var(--pen)" cx="40" cy="-16" rx="10" ry="2.6"/>` + d('M47 -15 l9 -12');
+    return s; }
 });
 
 /* landmark on the wider bank, second item on the other bank — chosen per poem */
@@ -95,7 +101,8 @@ const SCENES = {
   'repati-mana-kashtaniki':      { main: [K.hourglass, 32], other: [K.house, 26] },
   'future-the-biggest-fear':     { main: [K.sunrise, 100], other: [K.coins, 40] },
   'eye':                         { main: [() => K.hills(90, 26), 90], other: [K.tree, 30], sky: 'eye' },
-  'believe-in-god':              { main: [K.temples, 82], other: [() => K.house() + at(24, 0, .8, K.house()), 50] }
+  'believe-in-god':              { main: [K.temples, 82], other: [() => K.house() + at(24, 0, .8, K.house()), 50] },
+  'chutney':                     { main: [K.idli, 84], other: [K.house, 26] }
 };
 const FALLBACK = { main: [() => K.hills(90, 30), 90], other: [K.tree, 30] };
 return { d, ink, at, circ, anim, sway, K, SCENES, FALLBACK };

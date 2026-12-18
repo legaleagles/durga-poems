@@ -409,4 +409,15 @@ Religion controls your belief system.
 Religion dictates your life and future generations.
 _Religion needs you — not the other way around.
 """),
+ dict(slug='chutney', lang='en', title='Chutney', img=[], text="""
+Life is like our breakfast.
+
+At the beginning we eat idli with less chutney,
+unsure the chutney is sufficient
+till the last idli.
+
+Towards the end we realise
+_there is a lot of chutney,
+_but no idli.
+"""),
 ]

@@ -25,4 +25,5 @@ R = {
  "future-the-biggest-fear": ((2, 3, 3, 3, 2), "A reflection more than a poem so far; its last line is its best."),
  "eye": ((3, 3, 3, 3, 3), "“Windows that are mirrors” is a good line; the rest explains more than it shows."),
  "believe-in-god": ((2, 4, 3, 4, 3), "Bold and direct; the last line turns it, but it argues more than it shows."),
+ "chutney": ((5, 4, 3, 5, 5), "A whole life on a breakfast plate: we ration the chutney out of fear, and find plenty of it only when the idlis are gone."),
 }
