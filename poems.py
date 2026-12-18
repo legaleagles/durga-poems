@@ -410,7 +410,8 @@ Religion dictates your life and future generations.
 _Religion needs you — not the other way around.
 """),
  dict(slug='chutney', lang='en', title='Chutney', img=[], text="""
-At the beginning, we eat our idli with little chutney,
+At the beginning,
+we eat our idli with little chutney,
 unsure whether the chutney will be enough
 for the last idli.
 
