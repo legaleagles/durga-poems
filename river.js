@@ -48,7 +48,11 @@ function build() {
   W = document.documentElement.clientWidth;
   H = document.querySelector('footer').offsetTop;
   const tip = document.getElementById('tip').getBoundingClientRect();
-  x0 = tip.left + scrollX; y0 = tip.top + scrollY; endY = H;
+  x0 = tip.left + scrollX; endY = H;
+  const tipY = tip.top + scrollY;
+  /* the river begins where the drops land, below the title */
+  y0 = Math.max(tipY + 80, document.querySelector('.hero').getBoundingClientRect().bottom + scrollY - 6);
+  drip(x0, tipY, y0);
   maxW = W < 560 ? 74 : 120; amp = Math.min(W * 0.2, 150);
   svg.setAttribute('width', W); svg.setAttribute('height', H + 80); svg.style.height = (H + 80) + 'px';
   svg.setAttribute('viewBox', `0 0 ${W} ${H + 80}`);
@@ -84,6 +88,22 @@ function build() {
   if (!by) by = bTarget = docks[0].y - 160;
   dockNow();
   paint();
+}
+
+/* ink drips from the nib one drop at a time and lands in a small pool */
+function drip(x, top, land) {
+  const D = (land - top - 6).toFixed(1), kt = '0;.38;.78;1';
+  document.getElementById('drip').innerHTML =
+    `<g transform="translate(${x.toFixed(1)} ${(top + 6).toFixed(1)})">` +
+    `<ellipse cx="0" cy="${D}" rx="7" ry="2.2" fill="var(--pen)" opacity=".85"/>` +
+    `<ellipse class="d" cx="0" cy="${D}" rx="3" ry="1" opacity="0">` +
+      `<animate attributeName="rx" values="3;3;3;18" keyTimes="${kt}" dur="1.7s" repeatCount="indefinite"/>` +
+      `<animate attributeName="ry" values="1;1;1;5" keyTimes="${kt}" dur="1.7s" repeatCount="indefinite"/>` +
+      `<animate attributeName="opacity" values="0;0;.9;0" keyTimes="${kt}" dur="1.7s" repeatCount="indefinite"/></ellipse>` +
+    `<path fill="var(--pen)" d="M0 -6 C1.6 -3 4 0 4 3 A4 4 0 0 1 -4 3 C-4 0 -1.6 -3 0 -6Z">` +
+      `<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 ${D};0 ${D}" keyTimes="${kt}" calcMode="spline" keySplines="0 0 1 1;.55 0 1 1;0 0 1 1" dur="1.7s" repeatCount="indefinite"/>` +
+      `<animateTransform attributeName="transform" type="scale" additive="sum" values="0.2;1;1.1;0" keyTimes="${kt}" dur="1.7s" repeatCount="indefinite"/>` +
+      `<animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.38;.77;.78;1" dur="1.7s" repeatCount="indefinite"/></path></g>`;
 }
 
 function paint() {
