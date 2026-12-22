@@ -177,7 +177,7 @@ for i, p in enumerate(POEMS):
 </style>
 <main>
 <article class="poem">
-<svg class="vig" id="vig" data-slug="{p['slug']}" viewBox="0 0 360 170" aria-hidden="true"></svg>
+<svg class="vig" id="vig" data-slug="{p['slug']}" viewBox="0 0 400 160" aria-hidden="true"></svg>
 {f'<p class="ded">{E(p["ded"])}</p>' if p.get("ded") else ''}
 <h1 class="{tcls(p)}">{E(p['title'])}</h1>
 {f'<p class="sub te">{E(p["te_title"])}</p>' if p.get("te_title") else ''}{f'<p class="sub">{E(p["sub"])}</p>' if p.get("sub") else ''}

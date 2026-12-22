@@ -35,4 +35,4 @@ footer .soc{display:inline-block;margin:6px 0}
 .dots i{width:13px;height:16px;border:1.5px solid var(--pen);border-radius:50% 50% 50% 50%/40% 40% 60% 60%;opacity:.7}
 .dots i.on{background:var(--pen);opacity:1}
 .d{stroke:var(--pen);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.vig{display:block;width:min(100%,440px);height:auto;margin:0 auto 10px;overflow:visible}
+.vig{display:block;width:min(100%,560px);height:auto;margin:0 auto 6px;overflow:visible}
