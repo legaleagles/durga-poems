@@ -1,0 +1,63 @@
+name: Instagram — poem of the day
+
+on:
+  schedule:
+    - cron: '23 13 * * *'   # every day at about 6:53 pm India time (13:23 UTC)
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Post this poem instead of the next one (e.g. prashniste). Leave empty for the next one.'
+        required: false
+      dry_run:
+        description: 'Only make the reel (download it below), do not post'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the reel maker
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q playwright numpy
+          python -m playwright install --with-deps chromium
+
+      - name: Make today's reel and post it
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
+          args=()
+          if [ -n "$SLUG" ]; then args+=(--slug "$SLUG"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python .github/reel/daily.py "${args[@]}"
+
+      - name: Keep the reel for download
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel
+          path: reels/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
