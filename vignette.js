@@ -1,9 +1,10 @@
-/* Bleeding Ink — poem-page banner: the nib drips, the river runs sideways under the poem's own scene. */
+/* Bleeding Ink — poem-page banner: the nib drips, the river runs sideways under the poem's own painting. */
 {
 const svg = document.getElementById('vig');
 if (svg && window.Ink) {
-  const { d, at, K, SCENES, FALLBACK } = window.Ink;
-  const S = SCENES[svg.dataset.slug] || FALLBACK;
+  const { d } = window.Ink;
+  const pic = document.getElementById('pic');
+  if (pic && window.Paint) pic.innerHTML = window.Paint.painting(svg.dataset.slug);
   const cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const W = 400, TX = 41, TY = 50, X0 = TX, Y0 = 124;          // nib tip, pool
   const t = x => cl((x - X0) / (W + 10 - X0), 0, 1);
@@ -19,7 +20,7 @@ if (svg && window.Ink) {
   /* river */
   s += `<path fill="var(--pen)" opacity=".84" d="${f(T)}${B.slice().reverse().map(p => 'L' + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('')}Z"/>`;
   s += `<path class="d" d="${f(T.map(p => [p[0], p[1] - 2]))}"/><path class="d" d="${f(B.map(p => [p[0], p[1] + 2]))}"/>`;
-  s += `<path fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" opacity=".45" stroke-dasharray="18 34" d="${f(C.filter(p => p[0] > X0 + 30))}"><animate attributeName="stroke-dashoffset" values="0;-52" dur="2.6s" repeatCount="indefinite"/></path>`;
+  s += `<path fill="none" stroke="var(--bg)" stroke-width="1" stroke-linecap="round" opacity=".55" stroke-dasharray="80 36 30 50" d="${f(C.filter(p => p[0] > X0 + 30))}"><animate attributeName="stroke-dashoffset" values="0;-196" dur="5.4s" repeatCount="indefinite"/></path>`;
   s += d(`M60 ${(cy(60) + wd(60) / 2 + 9).toFixed(1)} h24 M150 ${(cy(150) + wd(150) / 2 + 9).toFixed(1)} h30 M290 ${(cy(290) + wd(290) / 2 + 9).toFixed(1)} h26`).replace('class="d"', 'class="d" opacity=".45"');
   /* drip: a drop forms at the nib, falls, lands with a ripple */
   const D = (Y0 - TY - 4).toFixed(1), kt = '0;.38;.78;1';
@@ -30,23 +31,10 @@ if (svg && window.Ink) {
     `<animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 ${D};0 ${D}" keyTimes="${kt}" calcMode="spline" keySplines="0 0 1 1;.55 0 1 1;0 0 1 1" dur="1.7s" repeatCount="indefinite"/>` +
     `<animateTransform attributeName="transform" type="scale" additive="sum" values="0.2;1;1.1;0" keyTimes="${kt}" dur="1.7s" repeatCount="indefinite"/>` +
     `<animate attributeName="opacity" values="1;1;1;0;0" keyTimes="0;.38;.77;.78;1" dur="1.7s" repeatCount="indefinite"/></path></g>`;
-  /* the poem's scene, standing on the far bank */
-  const [mf, mw, ef, ew] = S.main, [of, ow] = S.other;
-  const sky = S.sky === 'eclipse' || S.sky === 'eye';
-  const mx = 150, ms = cl(118 / (mw + (ef ? ew + 8 : 0)), .5, 1);
-  s += at(mx - (ef ? (ew * ms) / 2 + 4 : 0), top(mx) - 3, ms, mf());
-  if (ef) s += at(mx + (mw / 2 + 6) * ms, top(mx + 40) - 3, ms, ef());
-  const ox = S.dam ? 330 : 310, os = cl(80 / (ow + 10), .5, sky ? .85 : 1);
-  s += at(ox, top(ox) - 3, os, of(), of === K.cow);
-  if (S.extra === 'calf') s += at(ox + 30 * os, top(ox + 30) - 3, os * .62, K.cow(), true);
-  if (S.sky === 'birds') s += at(250, 30, 1, K.birds());
-  if (S.sky === 'eclipse') s += at(250, 34, .8, K.eclipse());
-  if (S.sky === 'eye') s += at(245, 40, .7, K.eyeSun());
-  if (S.dam) s += `<g transform="translate(248 ${cy(248).toFixed(1)}) rotate(90)">${K.dam(wd(248))}</g>`;
-  /* paper boat sailing right (bow points downstream) */
-  const bx = S.dam ? 205 : 92;
-  s += `<g transform="translate(${bx} ${cy(bx).toFixed(1)}) rotate(-90) scale(${(.45 + .35 * t(bx)).toFixed(2)})"><g><animateTransform attributeName="transform" type="translate" values="0 0;2 0;0 0" dur="2.6s" repeatCount="indefinite"/>` +
-    d('M0 26 L11 11 L11 -15 L0 -24 L-11 -15 L-11 11 Z', 1) + d('M-11 -15 L0 -5 L11 -15 L11 11 L0 3 L-11 11 Z', 1) + '</g></g>';
+  /* the poem's painting stands above; here the folded paper boat floats by at the pace of the stream */
+  const path = f(C.filter(p => p[0] > X0 + 26).map(p => [p[0], p[1] - 3])), dur = 11;
+  s += `<g opacity="0"><animateMotion path="${path}" dur="${dur}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.94;1" dur="${dur}s" repeatCount="indefinite"/>` +
+    `<g transform="scale(.36) translate(-60 -66)"><path d="M60 4L88 46H32Z" fill="#fffdf8"/><path d="M60 4V46H32Z" fill="#d5d9e4"/><path d="M2 36L34 76H86L118 36L77 48H43Z" fill="#fffdf8"/><path d="M2 36L34 76H60V48H43Z" fill="#e3e6ee"/><path d="M43 48L60 62L77 48Z" fill="#b9c0d1"/><path d="M2 36L34 76H86L118 36L77 48L60 4L43 48Z" fill="none" stroke="#17213a" stroke-opacity=".45" stroke-width="2" stroke-linejoin="round"/></g></g>`;
   svg.innerHTML = s;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches && svg.pauseAnimations) svg.pauseAnimations();
 }

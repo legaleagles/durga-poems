@@ -1,0 +1,19 @@
+/* Ink colours by subject, and the tones and movement of the paintings. Used by the home page and every poem page. */
+:root{--wash:#fffdf8}:root[data-theme=dark]{--wash:#f3ead6}
+.faith{--i:#7a4a12}.power{--i:#8e1b2e}.law{--i:#1d3a9a}.self{--i:#55307f}.earth{--i:#14604a}.all{--i:#1d3a9a}
+:root[data-theme=dark] :is(.faith){--l:#e3ad62}:root[data-theme=dark] .power{--l:#f28a98}:root[data-theme=dark] :is(.law,.all){--l:#93b1ff}:root[data-theme=dark] .self{--l:#c3a2ec}:root[data-theme=dark] .earth{--l:#74cfae}
+.pt .a{stroke:none;fill:var(--i)}.pt .b{stroke:none;fill:color-mix(in srgb,var(--i),var(--wash) 26%)}.pt .c{stroke:none;fill:color-mix(in srgb,var(--i),var(--wash) 50%)}.pt .d{stroke:none;fill:color-mix(in srgb,var(--i),var(--wash) 68%)}.pt .e{stroke:none;fill:color-mix(in srgb,var(--i),var(--wash) 82%)}.pt .f{stroke:none;fill:color-mix(in srgb,var(--i),var(--wash) 91%)}.pt .g{stroke:none;fill:#e9a92f}.pt .w{stroke:none;fill:var(--wash)}
+.pt [class^=s]{fill:none;stroke-linecap:round;stroke-linejoin:round}.pt .sa{stroke:var(--i)}.pt .sb{stroke:color-mix(in srgb,var(--i),var(--wash) 26%)}.pt .sc{stroke:color-mix(in srgb,var(--i),var(--wash) 50%)}.pt .se{stroke:color-mix(in srgb,var(--i),var(--wash) 82%)}.pt .sg{stroke:#e9a92f}.pt .sw{stroke:var(--wash)}
+.bird{animation:fly 3s infinite alternate ease-in-out}@keyframes fly{to{transform:translate(16px,-10px)}}
+.flame{transform-origin:0 0;animation:fl .7s infinite alternate ease-in-out}@keyframes fl{from{transform:scale(.95,1.05)}to{transform:scale(1.06,.93)}}
+.rain{animation:rain 1.4s linear infinite}@keyframes rain{from{transform:translate(0,-60px);opacity:0}20%{opacity:1}to{transform:translate(-28px,90px);opacity:0}}
+.swell{animation:sw 4.5s infinite alternate ease-in-out}@keyframes sw{from{transform:translateX(-10px)}to{transform:translate(12px,6px)}}
+.wave{transform-origin:480px 110px;animation:wv 2s infinite alternate ease-in-out}@keyframes wv{from{transform:skewY(-2deg)}to{transform:skewY(3deg) scaleX(.97)}}
+.tilt{transform-origin:300px 96px;animation:tl 5s infinite alternate ease-in-out}@keyframes tl{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.moon{animation:mn 9s infinite alternate ease-in-out}@keyframes mn{from{transform:translateX(-26px)}to{transform:translateX(12px)}}
+.steam{opacity:.7;animation:stm 3s infinite}@keyframes stm{from{opacity:0;transform:translateY(16px)}50%{opacity:.8}to{opacity:0;transform:translateY(-18px)}}
+.look{transition:transform .25s}
+@media (prefers-reduced-motion:reduce){.pt *{animation:none!important}}
+/* poem pages: the whole page is written in that poem's ink */
+.poempage.faith{--pen:light-dark(#7a4a12,#e3ad62)}.poempage.power{--pen:light-dark(#8e1b2e,#f28a98)}.poempage.law{--pen:light-dark(#1d3a9a,#93b1ff)}.poempage.self{--pen:light-dark(#55307f,#c3a2ec)}.poempage.earth{--pen:light-dark(#14604a,#74cfae)}
+.banner{max-width:600px;margin:0 auto 10px}.banner .pic{aspect-ratio:3/2}.banner .pt{display:block;width:100%;overflow:visible}.banner .vig{position:relative;width:100%;margin:-19% auto 0}

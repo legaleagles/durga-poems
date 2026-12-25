@@ -9,11 +9,19 @@ NAME = "Durga Sankar Pedagopu"
 SHORT = "Durga Pedagopu"
 TE_NAME = "దుర్గ శంకర్ పెదగోపు"
 OUT = os.path.dirname(os.path.abspath(__file__))
-TODAY = "2026-12-13"
+TODAY = "2026-12-25"
 VOTES_API = "https://lawsticker-backend-494996217030.europe-west1.run.app/api/poem-votes"
 THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H18a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 16.8 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
 SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
 E = html.escape
+# Which ink bottle each poem sits in on the home page: faith, power, law, self or earth.
+INK = {s: k for k, v in {
+    "faith": "naivedyam if-i-believe-in-god mana-kosame believe-in-god punyam",
+    "power": "prashniste andaru-rajulaite rahuvata-ketuvata accomplices vidyarthula-poratam",
+    "law": "republic-day understand-the-constitution",
+    "self": "not-for-yourself eye repati-mana-kashtaniki future-the-biggest-fear chutney",
+    "earth": "i-must-be-god i-am-the-endless-ocean the-destroyers-song"}.items() for s in v.split()}
+ink = lambda p: INK.get(p["slug"], "self")
 
 
 def stanzas(text):
@@ -53,7 +61,7 @@ if SAMEAS:
     PERSON["sameAs"] = SAMEAS
 
 
-def head(title, desc, url, img, lang="en", ld=None, search="", depth=0, kind="article"):
+def head(title, desc, url, img, lang="en", ld=None, search="", depth=0, kind="article", css="style.css"):
     up = "../" * depth
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     return f"""<!DOCTYPE html>
@@ -80,9 +88,10 @@ def head(title, desc, url, img, lang="en", ld=None, search="", depth=0, kind="ar
 <meta property="og:locale" content="{'te_IN' if lang == 'te' else 'en_IN'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="{up}fonts/eb-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up}style.css">
+{f'<link rel="stylesheet" href="{up}{css}">' if css else ''}
+<link rel="stylesheet" href="{up}paint.css">
 {lds}
-<script>document.documentElement.classList.add('js')</script>
+<script>{{const r=document.documentElement;r.classList.add('js');let t;try{{t=localStorage.getItem('bi-lamp')}}catch(e){{}}r.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}}</script>
 </head>
 """
 
@@ -123,7 +132,7 @@ for i, p in enumerate(POEMS):
     draft_html = (f'<section class="hand drafts"><h2>How this poem grew on paper</h2><p class="hnote">Earlier drafts — crossings-out and all — before the final version.</p>{"".join(fig(k, c) for k, c in drafts)}</section>') if drafts else ''
     imgs = "".join(f'<img src="../images/{k}.jpg" alt="{E(p["title"])} by {NAME}{" — handwritten original" if "handwritten" in k else ""}" loading="lazy" decoding="async">' for k in p["img"])
     tcls = lambda q: "te" if q["lang"] == "te" else ""
-    page = head(title, desc, url, img, p["lang"], ld, search, 1) + f"""<body class="poempage">
+    page = head(title, desc, url, img, p["lang"], ld, search, 1) + f"""<body class="poempage {ink(p)}">
 <div class="inkline" aria-hidden="true"><i id="ink"></i><b id="drop"></b></div>
 <header class="top"><a href="../index.html">{NIB_SMALL}Bleeding Ink</a><a class="muted" href="../about.html">{NAME}</a></header>
 <style>
@@ -177,7 +186,7 @@ for i, p in enumerate(POEMS):
 </style>
 <main>
 <article class="poem">
-<svg class="vig" id="vig" data-slug="{p['slug']}" viewBox="0 0 400 160" aria-hidden="true"></svg>
+<div class="banner"><div class="pic" id="pic" aria-hidden="true"></div><svg class="vig" id="vig" data-slug="{p['slug']}" viewBox="0 0 400 160" aria-hidden="true"></svg></div>
 {f'<p class="ded">{E(p["ded"])}</p>' if p.get("ded") else ''}
 <h1 class="{tcls(p)}">{E(p['title'])}</h1>
 {f'<p class="sub te">{E(p["te_title"])}</p>' if p.get("te_title") else ''}{f'<p class="sub">{E(p["sub"])}</p>' if p.get("sub") else ''}
@@ -203,7 +212,7 @@ for i, p in enumerate(POEMS):
 <p class="back"><a href="{prev['slug']}.html">← {E(prev['title'])}</a> · <a href="../index.html">All poems</a></p>
 </main>
 {FOOT.replace('{up}', '../')}
-<script src="../scenes.js"></script><script src="../vignette.js"></script>
+<script src="../paintings.js"></script><script src="../scenes.js"></script><script src="../vignette.js?v=2"></script>
 <script>{{
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}}catch(e){{b.textContent=b.dataset.url}}}});
@@ -236,13 +245,7 @@ cards = ""
 for n, p in enumerate(POEMS):
     te = p["lang"] == "te"
     fl = "<br>".join(E(l) for l in first_lines(p))
-    cards += f"""<li class="stop" data-slug="{p['slug']}"><a class="card" href="poems/{p['slug']}.html">
-<span class="lg"><span class="vc" data-s="{p['slug']}"></span>{'తెలుగు' if te else 'English'}{' · ✍ handwritten original' if p['slug'] in HAND else ''}</span>
-<h3 class="{'te' if te else ''}">{E(p['title'])}</h3>
-{f'<span class="s">{E(p["sub"])}</span>' if p.get('sub') else ''}
-<span class="fl {'te' if te else ''}">{fl}…</span>
-<span class="go">Read the poem <b>→</b></span>
-</a><span class="jumper" aria-hidden="true"><svg viewBox="-22 -12 44 24"><path fill="var(--pen)" d="M-16 0 Q-2 -11 12 0 Q-2 11 -16 0 Z M11 0 L20 -8 L20 8 Z"/><circle cx="-9" cy="-2" r="1.8" fill="var(--card)"/><path d="M-2 -5 Q2 0 -2 5" stroke="var(--card)" stroke-width="1.4" fill="none"/></svg></span><span class="splash" aria-hidden="true"></span></li>
+    cards += f"""<li class="stop {ink(p)}{' r' if n % 2 else ''}" data-slug="{p['slug']}" data-ink="{ink(p)}" data-lang="{p['lang']}"><div class="paint" aria-hidden="true"></div><a class="note" href="poems/{p['slug']}.html"><small><span class="vc" data-s="{p['slug']}"></span>{'<span lang="te">తెలుగు</span>' if te else 'English'}{' · ✍ handwritten original' if p['slug'] in HAND else ''}</small><h3 lang="{p['lang']}">{E(p['title'])}</h3>{f'<em>{E(p["sub"])}</em>' if p.get('sub') else ''}<p lang="{p['lang']}">{fl}</p><u>Read the poem</u></a></li>
 """
 
 ld_home = [{"@context": "https://schema.org", "@graph": [
@@ -252,123 +255,14 @@ ld_home = [{"@context": "https://schema.org", "@graph": [
     {"@type": "ItemList", "name": f"Poems by {NAME}", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{BASE}/poems/{p['slug']}.html", "name": p["title"]} for i, p in enumerate(POEMS)]}]}]
 
+tpl = open(f"{OUT}/templates/home.tpl").read()
+tpl_css, tpl_body = tpl.split("%%HEADEND%%")
 home = head(f"{NAME} ({SHORT}) — Poems in English & Telugu | Bleeding Ink",
             f"Bleeding Ink — poems in English and Telugu by {NAME} ({SHORT}), Hyderabad: on faith, power, the Constitution, conscience and the world we were given.",
             BASE + "/", BASE + "/images/share-card.jpg", "en", ld_home,
-            "Bleeding Ink is a personal poetry website with poems in English and Telugu. A fountain-pen nib drips ink that becomes a river flowing down the page as you scroll, past a paper boat, a fisherman, a waterfall, jumping fish and birds, with each poem a paper note along the river. Warm paper and deep blue ink; a poetry collection or poet's homepage.",
-            0, "website") + f"""<body class="home">
-<svg id="river" aria-hidden="true"><defs><clipPath id="flow"><rect id="flowRect" x="0" y="0" width="0" height="0"/></clipPath></defs>
-<g clip-path="url(#flow)"><path id="rv" fill="var(--pen)"/><path id="bk1" class="bank"/><path id="bk2" class="bank"/><path id="sh1" class="shine"/><path id="sh2" class="shine s2"/><path id="sh3" class="shine s3"/></g>
-<g id="deco"></g>
-<g id="drip"></g>
-<g id="boat">
-<path class="d" d="M-7 -26 Q-15 -42 -24 -54 M7 -26 Q15 -42 24 -54" opacity=".5"><animate attributeName="opacity" values=".55;.15;.55" dur="2.4s" repeatCount="indefinite"/></path>
-<g><animateTransform attributeName="transform" type="rotate" values="-4;4;-4" dur="3.2s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" additive="sum" values="1;1.05;1" dur="2.6s" repeatCount="indefinite"/>
-<path class="d" fill="var(--card)" d="M0 26 L11 11 L11 -15 L0 -24 L-11 -15 L-11 11 Z"/>
-<path class="d" fill="var(--card)" d="M-11 -15 L0 -5 L11 -15 L11 11 L0 3 L-11 11 Z"/>
-<path class="d" d="M0 -24 V-5 M0 3 V26" opacity=".7"/></g></g></svg>
-<style>
-#river{{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:0;overflow:visible}}
-#rv{{opacity:.84}}
-.bank{{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-linecap:round;opacity:.9}}
-.shine.s3{{stroke-width:1.2;stroke-dasharray:10 70;animation-duration:5s;opacity:.28}}
-.shine{{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;opacity:.4;stroke-dasharray:46 80;animation:flowing 4s linear infinite}}
-.shine.s2{{stroke-width:1.4;stroke-dasharray:18 96;animation-duration:6.5s;opacity:.3}}
-@keyframes flowing{{to{{stroke-dashoffset:-252}}}}
-.d{{stroke:var(--pen);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}}
-.dk{{opacity:0;transition:opacity 1.2s ease}}
-.dk.on,html:not(.js) .dk{{opacity:1}}
-.hero{{position:relative;z-index:1;text-align:center;padding:84px 20px 18px}}
-.pen{{position:absolute;left:clamp(8px,6vw,60px);top:6px;width:clamp(74px,18vw,120px);color:var(--pen);overflow:visible}}
-.drop{{animation:fall 3s ease-in infinite}}.drop.d2{{animation-delay:1s}}.drop.d3{{animation-delay:2s}}
-@keyframes fall{{0%{{transform:translateY(0);opacity:0}}10%{{opacity:1}}80%{{opacity:1}}100%{{transform:translateY(34px);opacity:0}}}}
-.halo{{text-shadow:0 0 14px var(--bg),0 0 8px var(--bg),0 0 3px var(--bg)}}
-.hero h1{{font-size:clamp(52px,14vw,92px);letter-spacing:-.015em;line-height:1}}
-.by{{font-size:clamp(19px,5vw,24px);margin:12px 0 0}}
-.by b{{font-weight:600}}
-.hero .te{{color:var(--muted);font-size:16px;margin:6px 0 0}}
-</style>
-<header class="hero">
-<svg class="pen" viewBox="0 0 120 150" aria-hidden="true">
-<g transform="translate(34 4) rotate(-28 30 60)">
-<rect x="4" y="-40" width="52" height="40" rx="3" fill="currentColor" opacity=".45"/>
-<path d="M4 0h52v30l-12 50l-14 44l-14-44l-12-50z" fill="currentColor"/>
-<path d="M30 120V58" stroke="var(--bg)" stroke-width="2.4"/>
-<circle cx="30" cy="54" r="6" fill="var(--bg)"/>
-<circle id="tip" cx="30" cy="124" r="0.1"/>
-</g>
-</svg>
-<div class="halo">
-<h1>Bleeding Ink</h1>
-<p class="by">Poems by <b>{NAME}</b></p>
-<p class="te">{TE_NAME}</p>
-<p class="te">ఇంగ్లీష్ మరియు తెలుగు కవితలు · Poems in English &amp; Telugu</p>
-</div>
-</header>
-
-<style>
-.feat{{position:relative;z-index:1;max-width:560px;margin:26px auto 0;padding:26px 22px;text-align:center;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 28px rgb(0 0 0/.07)}}
-.feat q{{display:block;font-style:italic;font-size:clamp(22px,5.8vw,29px);line-height:1.35;color:var(--pen);quotes:none}}
-.feat a{{display:inline-block;margin-top:12px;font-size:16px}}
-.hint{{margin:14px 0 0;color:var(--muted);font-style:italic;font-size:16px}}
-</style>
-<section class="feat" aria-label="A line from Naivedyam">
-<q>We could not offer You a single thing<br>You gave us<br>in its purest form.</q>
-<a href="poems/naivedyam.html">Read “Naivedyam”</a>
-<p class="hint">Scroll down and follow the paper boat. Wherever you stop, it docks — and a fish leaps onto that poem.</p>
-</section>
-
-<style>
-.journey{{position:relative;z-index:1;list-style:none;margin:0 auto;padding:210px 18px 40px;max-width:760px}}
-.stop{{margin:0 0 210px}}
-.stop:last-child{{margin-bottom:0}}
-.card{{display:block;max-width:520px;padding:20px 22px 22px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:0 6px 26px rgb(0 0 0/.08);transform:rotate(-.7deg);transition:transform .3s ease,box-shadow .3s ease}}
-.stop:nth-child(even) .card{{margin-left:auto;transform:rotate(.6deg)}}
-.card:hover,.card:focus-visible{{transform:rotate(0) translateY(-3px);box-shadow:0 10px 34px rgb(0 0 0/.13)}}
-.card:focus-visible{{outline:3px solid var(--pen);outline-offset:3px}}
-.lg{{display:block;font-size:14px;color:var(--muted)}}
-.card h3{{font-size:clamp(28px,7vw,36px);font-weight:600;line-height:1.1;margin:4px 0 0}}
-.card h3.te{{font-size:clamp(24px,6vw,30px);line-height:1.45}}
-.card .s{{display:block;font-style:italic;color:var(--muted);font-size:17px}}
-.fl{{display:block;margin-top:10px;font-size:17.5px;line-height:1.5}}
-.fl.te{{font-size:16px;line-height:1.8}}
-.card:hover h3{{color:var(--pen)}}
-.stop{{position:relative}}
-.go{{display:inline-block;margin-top:14px;font-size:16px;color:var(--pen);opacity:.6;transition:opacity .4s}}
-.go b{{display:inline-block;font-weight:400;transition:transform .4s}}
-.called .card{{box-shadow:0 0 0 2px var(--pen),0 10px 34px rgb(0 0 0/.14);transform:rotate(0)}}
-.called .go{{opacity:1}}.called .go b{{animation:nudge 1s ease-in-out infinite}}
-@keyframes nudge{{50%{{transform:translateX(6px)}}}}
-.jumper{{position:absolute;left:var(--fx,50%);top:-34px;width:40px;height:22px;margin-left:-20px;opacity:0;pointer-events:none;z-index:3}}
-.jumper svg{{display:block;width:100%;height:100%}}
-.called .jumper{{animation:leap 3.2s ease-in-out .3s infinite}}
-@keyframes leap{{0%{{transform:translate(0,12px) rotate(-70deg);opacity:0}}8%{{opacity:1}}38%{{transform:translate(var(--dx),-60px) rotate(0deg)}}62%{{transform:translate(calc(var(--dx) * 2),44px) rotate(60deg);opacity:1}}68%{{transform:translate(calc(var(--dx) * 2),36px) rotate(40deg)}}74%{{transform:translate(calc(var(--dx) * 2),44px) rotate(60deg)}}80%{{transform:translate(calc(var(--dx) * 2),40px) rotate(50deg)}}92%{{opacity:1}}100%{{transform:translate(calc(var(--dx) * 2),44px) rotate(60deg);opacity:0}}}}
-.splash{{position:absolute;left:var(--fx,50%);top:-26px;width:36px;height:10px;margin-left:-18px;border:1.6px solid var(--pen);border-radius:50%;opacity:0;pointer-events:none;z-index:2}}
-.called .splash{{animation:splash 3.2s ease-out .3s infinite}}
-@keyframes splash{{0%{{transform:scale(.3);opacity:.9}}25%{{transform:scale(1.4);opacity:0}}100%{{opacity:0}}}}
-.intro{{position:relative;z-index:1;text-align:center;color:var(--muted);font-style:italic;margin:130px 20px -70px;font-size:17px}}
-</style>
-<main>
-<ol class="journey" id="journey">
-{cards}</ol>
-
-<style>
-.about{{position:relative;z-index:1;max-width:560px;margin:170px auto 0;padding:24px 24px 10px;background:var(--card);border:1px solid var(--line)}}
-.about h2{{font-size:30px}}
-.about p{{margin:12px 0 14px}}
-</style>
-<section class="about" id="about">
-<h2>About the poet</h2>
-<p><b>{NAME}</b> writes poetry in English and Telugu from Hyderabad. His poems ask questions — of faith and of power, of the Constitution and of ourselves, and of what we have done with the world we were given.</p>
-<p>An engineer by profession and a student of law, he writes the way he thinks: by questioning. <a href="about.html">More about Durga</a></p>
-</section>
-</main>
-{FOOT.replace('{up}', '')}
-<script src="scenes.js"></script><script src="river.js"></script>
-<script>{{fetch('{VOTES_API}').then(r=>r.json()).then(d=>{{if(!d.ok)return;for(const el of document.querySelectorAll('.vc')){{const c=(d.poems||{{}})[el.dataset.s];if(c&&(+c.like||+c.dislike))el.textContent='👍 '+(+c.like||0)+'  👎 '+(+c.dislike||0)+' · '}}}}).catch(()=>{{}})}}</script>
-</body>
-</html>
-"""
+            "Bleeding Ink is a personal poetry website with poems in English and Telugu. A fountain pen bleeds ink that becomes one river flowing down the page, past ink bottles that choose a subject, a paper boat, small fish and an ink-wash painting for each poem, to the sea. A lantern turns on night reading. Like an illustrated poetry book or a poet's homepage.",
+            0, "website", None).replace("</head>", tpl_css + "</head>") + tpl_body.replace("%%STOPS%%", cards).replace("%%API%%", VOTES_API)
+assert "%%" not in home
 open(f"{OUT}/index.html", "w").write(home)
 
 # ---------------- about ----------------
@@ -428,7 +322,7 @@ about = head(f"About {NAME} ({SHORT}) — poet, English & Telugu",
 open(f"{OUT}/about.html", "w").write(about)
 
 # ---------------- 404 ----------------
-open(f"{OUT}/404.html", "w").write(head("Page not found · Bleeding Ink", "This page doesn't exist.", BASE + "/404.html", BASE + "/images/share-card.jpg", search="A not-found page for a poetry website, pointing back to the poems.").replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace('href="style.css"', 'href="/style.css"').replace('href="favicon','href="/favicon').replace('href="apple','href="/apple').replace('href="fonts/','href="/fonts/') + f"""<body>
+open(f"{OUT}/404.html", "w").write(head("Page not found · Bleeding Ink", "This page doesn't exist.", BASE + "/404.html", BASE + "/images/share-card.jpg", search="A not-found page for a poetry website, pointing back to the poems.").replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace('href="style.css"', 'href="/style.css"').replace('href="paint.css"', 'href="/paint.css"').replace('href="favicon','href="/favicon').replace('href="apple','href="/apple').replace('href="fonts/','href="/fonts/') + f"""<body>
 <main style="text-align:center;padding:90px 22px"><h1 style="font-size:44px">The ink ran dry here.</h1><p>This page doesn't exist. <a href="/">Go back to the poems</a>.</p></main>
 </body></html>""")
 
