@@ -6,6 +6,7 @@ HAND = {
     "republic-day": [("republic-day-handwritten", "Written by hand in his notebook")],
     "accomplices": [("accomplices", "Written by hand — 2 December 2026")],
     "andaru-rajulaite": [("andaru-rajulaite", "Written by hand — 14 February 2026")],
+    "fastag": [("fastag-handwritten", "Written by hand — 26 December 2026")],
 }
 # Earlier drafts, to show how a poem grew on paper.
 DRAFTS = {
@@ -13,3 +14,5 @@ DRAFTS = {
                                ("ocean-draft-2a", "Second draft, page 1 — 17 December 2026"),
                                ("ocean-draft-2b", "Second draft, page 2 — the arrival of humans")],
 }
+# Line under the "own handwriting" heading, when the usual one does not fit the poem.
+HAND_NOTE = {"fastag": "Written out in his notebook on the day this poem was finished."}

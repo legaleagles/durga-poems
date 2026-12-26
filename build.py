@@ -2,7 +2,7 @@
 import html, json, os, urllib.parse
 from poems import POEMS
 from ratings import DIMS, R
-from handwritten import HAND, DRAFTS
+from handwritten import HAND, DRAFTS, HAND_NOTE
 
 BASE = "https://durga.pedagopu.com"
 NAME = "Durga Sankar Pedagopu"
@@ -14,6 +14,7 @@ VOTES_API = "https://lawsticker-backend-494996217030.europe-west1.run.app/api/po
 THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H18a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 16.8 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
 SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
 E = html.escape
+USUAL_NOTE = "This poem was first written by hand in his notebook. The typed text above is copied from these pages."
 # Which ink bottle each poem sits in on the home page: faith, power, law, self or earth.
 INK = {s: k for k, v in {
     "faith": "naivedyam if-i-believe-in-god mana-kosame believe-in-god punyam",
@@ -128,7 +129,7 @@ for i, p in enumerate(POEMS):
     share = f"“{p['title']}” — a poem by {NAME}\n{url}"
     wa = "https://wa.me/?text=" + urllib.parse.quote(share)
     fig = lambda k, cap: f'<figure><img src="../images/{k}.jpg" alt="{E(p["title"])} — handwritten by {NAME}" loading="lazy" decoding="async"><figcaption>{E(cap)}</figcaption></figure>'
-    hand_html = (f'<section class="hand"><h2>✍ In Durga’s own handwriting</h2><p class="hnote">This poem was first written by hand in his notebook. The typed text above is copied from these pages.</p>{"".join(fig(k, c) for k, c in hand)}</section>') if hand else ''
+    hand_html = (f'<section class="hand"><h2>✍ In Durga’s own handwriting</h2><p class="hnote">{E(HAND_NOTE.get(p['slug'], USUAL_NOTE))}</p>{"".join(fig(k, c) for k, c in hand)}</section>') if hand else ''
     draft_html = (f'<section class="hand drafts"><h2>How this poem grew on paper</h2><p class="hnote">Earlier drafts — crossings-out and all — before the final version.</p>{"".join(fig(k, c) for k, c in drafts)}</section>') if drafts else ''
     imgs = "".join(f'<img src="../images/{k}.jpg" alt="{E(p["title"])} by {NAME}{" — handwritten original" if "handwritten" in k else ""}" loading="lazy" decoding="async">' for k in p["img"])
     tcls = lambda q: "te" if q["lang"] == "te" else ""

@@ -425,7 +425,7 @@ and in the end
 _we have plenty of resources
 _but nothing left to spend them on.
 """),
- dict(slug='fastag', lang='en', title='FASTag', date='26 December 2026', img=[], text="""
+ dict(slug='fastag', lang='en', title='FASTag', ded='Sphoorthi Oum', date='26 December 2026', img=[], text="""
 They called it FASTag.
 It’s actually Phas (फँस) Tag.
 
