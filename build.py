@@ -9,7 +9,7 @@ NAME = "Durga Sankar Pedagopu"
 SHORT = "Durga Pedagopu"
 TE_NAME = "దుర్గ శంకర్ పెదగోపు"
 OUT = os.path.dirname(os.path.abspath(__file__))
-TODAY = "2026-12-25"
+TODAY = "2026-12-26"
 VOTES_API = "https://lawsticker-backend-494996217030.europe-west1.run.app/api/poem-votes"
 THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H18a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 16.8 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
 SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
@@ -17,7 +17,7 @@ E = html.escape
 # Which ink bottle each poem sits in on the home page: faith, power, law, self or earth.
 INK = {s: k for k, v in {
     "faith": "naivedyam if-i-believe-in-god mana-kosame believe-in-god punyam",
-    "power": "prashniste andaru-rajulaite rahuvata-ketuvata accomplices vidyarthula-poratam",
+    "power": "prashniste andaru-rajulaite rahuvata-ketuvata accomplices vidyarthula-poratam fastag",
     "law": "republic-day understand-the-constitution",
     "self": "not-for-yourself eye repati-mana-kashtaniki future-the-biggest-fear chutney",
     "earth": "i-must-be-god i-am-the-endless-ocean the-destroyers-song"}.items() for s in v.split()}

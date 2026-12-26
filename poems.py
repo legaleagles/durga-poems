@@ -425,4 +425,23 @@ and in the end
 _we have plenty of resources
 _but nothing left to spend them on.
 """),
+ dict(slug='fastag', lang='en', title='FASTag', date='26 December 2026', img=[], text="""
+They called it FASTag.
+It’s actually Phas (फँस) Tag.
+
+Honking sounds say
+it should be Frus-Tag.
+
+Cash riders enter the FASTag lanes,
+maybe it is Fools-Tag.
+
+Wrong amount charged,
+now it is False-Tag.
+
+Free riders pass through easily,
+so it is Fake-Tag.
+
+_So many names for one small sticker,
+_and I am still in the queue.
+"""),
 ]

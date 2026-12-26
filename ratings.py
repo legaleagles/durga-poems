@@ -26,4 +26,5 @@ R = {
  "eye": ((3, 3, 3, 3, 3), "“Windows that are mirrors” is a good line; the rest explains more than it shows."),
  "believe-in-god": ((2, 4, 3, 4, 3), "Bold and direct; the last line turns it, but it argues more than it shows."),
  "chutney": ((5, 4, 3, 5, 5), "A whole life on a breakfast plate: we ration the chutney out of fear, and find plenty of it only when the idlis are gone."),
+ "fastag": ((3, 3, 4, 4, 5), "One sticker, five new names — the Phas (फँस) pun does the work, and the last line leaves the poet exactly where the toll plaza did."),
 }
