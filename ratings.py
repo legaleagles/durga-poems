@@ -27,4 +27,5 @@ R = {
  "believe-in-god": ((2, 4, 3, 4, 3), "Bold and direct; the last line turns it, but it argues more than it shows."),
  "chutney": ((5, 4, 3, 5, 5), "A whole life on a breakfast plate: we ration the chutney out of fear, and find plenty of it only when the idlis are gone."),
  "fastag": ((3, 3, 4, 4, 5), "One sticker, five new names — the Phas (फँस) pun does the work, and the last line leaves the poet exactly where the toll plaza did."),
+ "too-good": ((4, 4, 4, 5, 4), "A tomato climbs the market floors and is praised higher on each, until it is “too good for the hungry.” It never learns why its papa looked so grim; the reader does."),
 }

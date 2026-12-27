@@ -444,4 +444,66 @@ so it is Fake-Tag.
 _So many names for one small sticker,
 _and I am still in the queue.
 """),
+ dict(slug='too-good', lang='en', title='Too Good', date='27 December 2026', img=[], text="""
+My papa could not afford
+the premium seeds.
+He chose me
+because I was the cheapest.
+
+He gave me water before he took any himself.
+He smiled when I grew,
+and worried when I fell sick.
+After the Sun,
+his face was my light.
+
+I grew red and round,
+proud and excited.
+Soon I would ease my papa’s troubles.
+Soon I would feed someone hungry.
+
+At the market gate
+I saw him leave
+with a grim face.
+I thought he was sad to let me go.
+I never got to say goodbye.
+
+_On the first floor, they praised my colour.
+_I blushed.
+“Too good for the local market.”
+
+_On the next floor, they praised my shape.
+_My blush turned shy.
+“Too good for salads.”
+
+_On the top floor, they named my price.
+_My shyness turned to shame.
+“Too good for the hungry.”
+
+So they sealed me in a bottle
+and called me ketchup.
+
+From up there
+I saw my papa walking home,
+slow and helpless.
+He must be missing me, I thought.
+
+I wanted to shout down to him:
+Papa, look what I am worth now!
+
+I was grown to fill an empty stomach.
+Now I will only add taste to a full one.
+
+On a fast-food plate, I met Potato.
+He came from a farmer like mine,
+climbed the same floors,
+heard the same praise.
+Now they call him French fries.
+
+Our price grew on every floor,
+in every hand but our fathers’.
+
+_We were born to feed the hungry.
+_We were born healthy.
+_Now we are served to people who were never hungry.
+"""),
 ]

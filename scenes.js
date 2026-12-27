@@ -102,7 +102,8 @@ const SCENES = {
   'future-the-biggest-fear':     { main: [K.sunrise, 100], other: [K.coins, 40] },
   'eye':                         { main: [() => K.hills(90, 26), 90], other: [K.tree, 30], sky: 'eye' },
   'believe-in-god':              { main: [K.temples, 82], other: [() => K.house() + at(24, 0, .8, K.house()), 50] },
-  'chutney':                     { main: [K.idli, 84], other: [K.house, 26] }
+  'chutney':                     { main: [K.idli, 84], other: [K.house, 26] },
+  'too-good':                    { main: [K.factory, 70, () => K.field(60), 60], other: [K.house, 26] }
 };
 const FALLBACK = { main: [() => K.hills(90, 30), 90], other: [K.tree, 30] };
 return { d, ink, at, circ, anim, sway, K, SCENES, FALLBACK };
