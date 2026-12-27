@@ -505,6 +505,19 @@ in every hand but our fathers’.
 _We were born to feed the hungry.
 _We were born healthy.
 _Now we are served to people who were never hungry.
+
+Tonight, I think,
+my papa is counting his coins,
+the few they gave him for me.
+
+He counts them twice, and smiles a little.
+Maybe his tomato
+filled an empty stomach today.
+
+It didn’t, papa.
+The only ones who grew fat on me
+were the men in between,
+counting much bigger coins.
 """),
  dict(slug='we-the-people', lang='en', title='We, the People', date='26 November 2026 · Constitution Day', img=[], text="""
 Some walk tall because they know someone,

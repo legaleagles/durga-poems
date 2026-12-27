@@ -55,26 +55,14 @@ const SK = {
     /* water before he took any himself */
     1: () => ground(70) + at(-30, -26, 1, d('M-16 -10 H10 L14 12 H-20 Z', 1) + d('M-16 -6 Q-28 -12 -22 2') + d('M10 -4 L32 -14') + d('M30 -18 l6 8')) +
       drops([[14, -32, 1.6], [20, -26, 1.6], [14, -20, 1.6]]) + d('M30 0 V-32 M30 -14 Q20 -18 18 -26 M30 -22 Q40 -26 42 -34') + tom(38, -10, 5.5, .2) + circ(64, -52, 7, 1),
-    /* red and round */
-    2: () => d('M-70 -54 Q0 -70 70 -54') + d('M-40 -60 V-44 M0 -64 V-46 M40 -60 V-44') + tom(-40, -36, 9, .45) + tom(0, -36, 12, .85) + tom(40, -36, 8, .3),
     /* he leaves the market gate with a grim face */
     3: () => ground(80) + d('M10 0 V-56 Q36 -74 62 -56 V0', 1) + d('M18 0 V-50 Q36 -64 54 -50 V0') + txt(36, -36, '₹', 10) + walker(-34, 0, 1.15),
-    /* first floor: a light blush */
-    4: () => tom(-14, -22, 18, .2) + tag(30, -36, 1) + d('M-60 0 H60'),
-    /* next floor: shy */
-    5: () => tom(-14, -22, 18, .5) + tag(32, -36, 2) + d('M-60 0 H60 M-60 -4 H60'),
-    /* top floor: shame */
-    6: () => tom(-14, -22, 18, .9) + tag(36, -36, 3) + d('M-60 0 H60 M-60 -4 H60 M-60 -8 H60'),
-    /* sealed in a bottle */
-    7: () => d('M-50 0 H50') + bottle(-22, 0, 1.15) + bottle(4, 0, 1.15) + bottle(30, 0, 1.15),
     /* papa walking home, slow and helpless */
     8: () => ground(80) + walker(-6, 0, 1, true) + at(-58, 0, 1.2, K.house()) + d('M60 0 V-40 H80 V0').replace('class="d"', 'class="d" opacity=".5"') + d('M14 -2 h30').replace('class="d"', 'class="d" stroke-dasharray="2 5" opacity=".6"'),
-    /* a fast-food plate: ketchup and French fries */
-    11: () => plate(56) + at(-14, -6, 1.1, [0, 1, 2, 3, 4, 5].map(i => d(`M${-12 + i * 5} 0 L${-14 + i * 5 + (i % 2) * 3} -28`)).join('') + d('M-16 -12 H16 L12 4 H-12 Z', 1)) +
-      wash(26, -6, 13, 4, .8) + d('M14 -6 q12 -6 24 0'),
-    /* every hand but our fathers' */
-    12: () => d('M-40 0 H-14 V-12 H16 V-24 H46 V-36 H92') + tag(-27, -28, 1) + tag(1, -40, 2) + tag(31, -52, 3) + tag(70, -64, 4) +
-      d('M-92 -10 Q-74 6 -54 -10') + d('M-92 -10 q-3 -6 2 -8 M-54 -10 q3 -6 8 -5') + `<circle fill="var(--pen)" cx="-73" cy="-7" r="3.6"/>` + d('M-100 0 H-46')
+    /* tonight, by a small lamp, he counts the few coins they gave him */
+    16: () => ground(80) + d('M-74 0 V-40 L-14 -66 L46 -40 V0').replace('class="d"', 'class="d" opacity=".4"') + at(-46, 0, 1.3, K.diya()) +
+      d('M-14 -2 Q-2 -12 16 -5 Q4 2 -14 -2 Z', 1) + d('M-6 -8 Q-14 -18 -10 -30') + circ(-6, -35, 5, 1) + d('M-9 -24 Q-2 -14 10 -9') +
+      `<circle fill="var(--pen)" cx="16" cy="-9" r="2.6"/><circle fill="var(--pen)" cx="23" cy="-7" r="2.6"/><circle fill="var(--pen)" opacity=".6" cx="20" cy="-13" r="2.6"/>`
   }
 };
 /* every stroke draws itself in: give each outline a unit length */
