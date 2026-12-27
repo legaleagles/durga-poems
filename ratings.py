@@ -28,4 +28,5 @@ R = {
  "chutney": ((5, 4, 3, 5, 5), "A whole life on a breakfast plate: we ration the chutney out of fear, and find plenty of it only when the idlis are gone."),
  "fastag": ((3, 3, 4, 4, 5), "One sticker, five new names — the Phas (फँस) pun does the work, and the last line leaves the poet exactly where the toll plaza did."),
  "too-good": ((4, 4, 4, 5, 4), "A tomato climbs the market floors and is praised higher on each, until it is “too good for the hungry.” It never learns why its papa looked so grim; the reader does."),
+ "we-the-people": ((3, 4, 4, 4, 4), "“Someone who knows someone’s someone” is a picture everyone recognises, and “not ‘We, the Well-Connected’” is a closing line that sticks; the middle speaks more than it shows."),
 }

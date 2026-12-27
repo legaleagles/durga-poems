@@ -1,5 +1,5 @@
 """Builds the Bleeding Ink site. Edit poems.py, then run: python3 build.py"""
-import html, json, os, urllib.parse
+import html, json, os, re, urllib.parse
 from poems import POEMS
 from ratings import DIMS, R
 from handwritten import HAND, DRAFTS, HAND_NOTE
@@ -19,7 +19,7 @@ USUAL_NOTE = "This poem was first written by hand in his notebook. The typed tex
 INK = {s: k for k, v in {
     "faith": "naivedyam if-i-believe-in-god mana-kosame believe-in-god punyam",
     "power": "prashniste andaru-rajulaite rahuvata-ketuvata accomplices vidyarthula-poratam fastag too-good",
-    "law": "republic-day understand-the-constitution",
+    "law": "republic-day understand-the-constitution we-the-people",
     "self": "not-for-yourself eye repati-mana-kashtaniki future-the-biggest-fear chutney",
     "earth": "i-must-be-god i-am-the-endless-ocean the-destroyers-song"}.items() for s in v.split()}
 ink = lambda p: INK.get(p["slug"], "self")
@@ -28,7 +28,7 @@ ink = lambda p: INK.get(p["slug"], "self")
 def stanzas(text):
     out = []
     for block in text.strip().split("\n\n"):
-        lines = [f"<em>{E(l[1:])}</em>" if l.startswith("_") else E(l) for l in block.split("\n")]
+        lines = [f"<em>{E(l[1:])}</em>" if l.startswith("_") else re.sub(r"\*(.+?)\*", r"<em>\1</em>", E(l)) for l in block.split("\n")]
         out.append("<p>" + "<br>".join(lines) + "</p>")
     return "\n".join(out)
 
@@ -45,11 +45,11 @@ def profile(slug):
 
 
 def plain(text):
-    return "\n".join(l.lstrip("_") for l in text.strip().split("\n"))
+    return "\n".join(l.lstrip("_").replace("*", "") for l in text.strip().split("\n"))
 
 
 def first_lines(p, n=2):
-    ls = [l.lstrip("_") for l in p["text"].strip().split("\n") if l.strip()]
+    ls = [l.lstrip("_").replace("*", "") for l in p["text"].strip().split("\n") if l.strip()]
     return ls[:n]
 
 
@@ -147,6 +147,10 @@ for i, p in enumerate(POEMS):
 .body[lang=te]{{font-size:clamp(18px,4.5vw,21px);line-height:2}}
 .body p{{margin:0 0 1.2em}}
 .body em{{color:var(--pen)}}
+.sk{{width:min(260px,70%);margin:-.3em auto 1.5em}}.sk svg{{display:block;width:100%;overflow:visible}}.sk .d{{stroke-width:1.5}}
+.js .sk{{opacity:0;transition:opacity .9s ease}}.js .sk.in{{opacity:1}}
+.js .sk .d{{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 2s ease .15s}}.js .sk.in .d{{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){{.js .sk .d{{transition:none;stroke-dashoffset:0}}}}
 .js .body p{{opacity:0;filter:blur(7px);transform:translateY(10px);transition:opacity 1.1s ease,filter 1.3s ease,transform 1.1s ease}}
 .js .body p.in{{opacity:1;filter:none;transform:none}}
 .sign{{margin:30px 0 2px;font-style:italic;color:var(--pen);font-size:21px;display:inline-block;position:relative}}
@@ -213,11 +217,12 @@ for i, p in enumerate(POEMS):
 <p class="back"><a href="{prev['slug']}.html">← {E(prev['title'])}</a> · <a href="../index.html">All poems</a></p>
 </main>
 {FOOT.replace('{up}', '../')}
-<script src="../paintings.js"></script><script src="../scenes.js"></script><script src="../vignette.js?v=2"></script>
+<script src="../paintings.js"></script><script src="../scenes.js"></script><script src="../vignette.js?v=2"></script><script src="../sketches.js"></script>
 <script>{{
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}}catch(e){{b.textContent=b.dataset.url}}}});
-const els=[...document.querySelectorAll('.body p'),document.getElementById('sign')];
+if(window.Sketch)Sketch.place('{p['slug']}');
+const els=[...document.querySelectorAll('.body p,.body .sk'),document.getElementById('sign')];
 if('IntersectionObserver' in window){{const io=new IntersectionObserver(es=>{{for(const e of es)if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}},{{rootMargin:'0px 0px -12% 0px'}});els.forEach(el=>io.observe(el))}}else els.forEach(el=>el.classList.add('in'));
 const ink=document.getElementById('ink'),drop=document.getElementById('drop');
 function prog(){{const h=document.documentElement.scrollHeight-innerHeight;const f=h>0?Math.min(1,scrollY/h):1;ink.style.transform='scaleY('+f+')';drop.style.top=(f*100)+'%'}}

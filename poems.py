@@ -506,4 +506,38 @@ _We were born to feed the hungry.
 _We were born healthy.
 _Now we are served to people who were never hungry.
 """),
+ dict(slug='we-the-people', lang='en', title='We, the People', date='26 November 2026 · Constitution Day', img=[], text="""
+Some walk tall because they know someone,
+who knows someone,
+who knows someone’s someone.
+
+But the Constitution never asked
+*whom* you know.
+It promised *equality before the law* – Article 14 –
+to the one with connections
+and to the one with none.
+
+No closeness to a chair,
+no friendship with a post,
+sits above the rights
+of the neighbour next door.
+
+Power borrowed from someone
+lasts only as long as that someone stays.
+Rights given by the Constitution
+stay with you – always.
+
+So know your Constitution,
+know your rights,
+and respect the rights of others
+just the way you expect yours to be respected.
+
+And remember – *you* are the “someone”
+others draw their strength from.
+
+It begins with *“We, the People”* –
+not *“We, the Well-Connected.”*
+
+_Jai Hind
+"""),
 ]
