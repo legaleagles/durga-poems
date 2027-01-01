@@ -99,8 +99,10 @@
 
 <div class="share">
 <a class="btn fill" href="https://wa.me/?text=%E2%80%9CIf%20You%20Don%E2%80%99t%20Understand%20the%20Constitution%E2%80%9D%20%E2%80%94%20a%20poem%20by%20Durga%20Sankar%20Pedagopu%0Ahttps%3A//durga.pedagopu.com/poems/understand-the-constitution.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button class="btn" id="insta" type="button" data-img="../images/insta/understand-the-constitution.jpg" data-name="understand-the-constitution.jpg">Share on Instagram</button>
 <button class="btn" id="copy" type="button" data-url="https://durga.pedagopu.com/poems/understand-the-constitution.html">Copy link</button>
 </div>
+<p class="vmsg" id="imsg" aria-live="polite"></p>
 <div class="votes" id="votes" data-slug="understand-the-constitution" hidden>
 <p class="vq">Did this poem speak to you?</p>
 <button type="button" class="vb" data-v="like" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H18a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 16.8 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="vl">Like</span> <b>0</b></button>
@@ -118,6 +120,17 @@
 <script>{
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}catch(e){b.textContent=b.dataset.url}});
+/* Instagram takes pictures, not links: hand the poem's picture to the phone's share sheet, or save it, and copy the link. */
+const ig=document.getElementById('insta'),im=document.getElementById('imsg');let pic=null;
+const getPic=()=>pic||(pic=fetch(ig.dataset.img).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>new File([x],ig.dataset.name,{type:'image/jpeg'})).catch(e=>{pic=null;throw e}));
+if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();getPic().catch(()=>{})}},{rootMargin:'400px'}).observe(ig);
+ig.addEventListener('click',async()=>{
+ im.textContent='';let f;try{f=await getPic()}catch(e){im.textContent='Could not load the picture — please try again.';return}
+ let copied=false;try{await navigator.clipboard.writeText(b.dataset.url);copied=true}catch(e){}
+ const tip=copied?' The poem’s link is copied too — paste it as a link sticker in your story.':'';
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});im.textContent=tip.trim();return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+ im.textContent='Picture saved — add it to your Instagram post or story.'+tip});
 if(window.Sketch)Sketch.place('understand-the-constitution');
 const els=[...document.querySelectorAll('.body p,.body .sk'),document.getElementById('sign')];
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));

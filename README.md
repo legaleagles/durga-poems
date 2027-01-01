@@ -9,3 +9,5 @@ To add or edit a poem: edit `poems.py`, then run `python3 build.py`. Never edit 
 - `templates/home.tpl`: the home page: pen, ink bottles, lantern, and the one ink river with its boat and fish.
 - `paint.css`: ink colours by subject, shared by all pages. `style.css`: poem and About pages.
 - `handwritten.py`: notebook pages. `ratings.py`: poem profiles.
+
+Instagram pictures: after adding a poem, add its lines to `LINES` in insta.py and run `python3 insta.py <slug>` (images/insta/).

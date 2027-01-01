@@ -203,8 +203,10 @@ for i, p in enumerate(POEMS):
 {f'<p class="date">{E(p["date"])}</p>' if p.get("date") else ''}
 <div class="share">
 <a class="btn fill" href="{E(wa)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+<button class="btn" id="insta" type="button" data-img="../images/insta/{p['slug']}.jpg" data-name="{p['slug']}.jpg">Share on Instagram</button>
 <button class="btn" id="copy" type="button" data-url="{url}">Copy link</button>
 </div>
+<p class="vmsg" id="imsg" aria-live="polite"></p>
 <div class="votes" id="votes" data-slug="{p['slug']}" hidden>
 <p class="vq">Did this poem speak to you?</p>
 <button type="button" class="vb" data-v="like" aria-pressed="false">{THUMB}<span class="vl">Like</span> <b>0</b></button>
@@ -221,6 +223,17 @@ for i, p in enumerate(POEMS):
 <script>{{
 const b=document.getElementById('copy');
 b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copied'}}catch(e){{b.textContent=b.dataset.url}}}});
+/* Instagram takes pictures, not links: hand the poem's picture to the phone's share sheet, or save it, and copy the link. */
+const ig=document.getElementById('insta'),im=document.getElementById('imsg');let pic=null;
+const getPic=()=>pic||(pic=fetch(ig.dataset.img).then(r=>{{if(!r.ok)throw 0;return r.blob()}}).then(x=>new File([x],ig.dataset.name,{{type:'image/jpeg'}})).catch(e=>{{pic=null;throw e}}));
+if('IntersectionObserver' in window)new IntersectionObserver((es,o)=>{{if(es.some(e=>e.isIntersecting)){{o.disconnect();getPic().catch(()=>{{}})}}}},{{rootMargin:'400px'}}).observe(ig);
+ig.addEventListener('click',async()=>{{
+ im.textContent='';let f;try{{f=await getPic()}}catch(e){{im.textContent='Could not load the picture — please try again.';return}}
+ let copied=false;try{{await navigator.clipboard.writeText(b.dataset.url);copied=true}}catch(e){{}}
+ const tip=copied?' The poem’s link is copied too — paste it as a link sticker in your story.':'';
+ if(navigator.canShare&&navigator.canShare({{files:[f]}})){{try{{await navigator.share({{files:[f]}});im.textContent=tip.trim();return}}catch(e){{if(e.name==='AbortError')return}}}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);
+ im.textContent='Picture saved — add it to your Instagram post or story.'+tip}});
 if(window.Sketch)Sketch.place('{p['slug']}');
 const els=[...document.querySelectorAll('.body p,.body .sk'),document.getElementById('sign')];
 if('IntersectionObserver' in window){{const io=new IntersectionObserver(es=>{{for(const e of es)if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}},{{rootMargin:'0px 0px -12% 0px'}});els.forEach(el=>io.observe(el))}}else els.forEach(el=>el.classList.add('in'));
