@@ -10,4 +10,4 @@ To add or edit a poem: edit `poems.py`, then run `python3 build.py`. Never edit 
 - `paint.css`: ink colours by subject, shared by all pages. `style.css`: poem and About pages.
 - `handwritten.py`: notebook pages. `ratings.py`: poem profiles.
 
-Instagram pictures: after adding a poem, add its lines to `LINES` in insta.py and run `python3 insta.py <slug>` (images/insta/).
+Instagram pictures: after adding or editing a poem, run `python3 insta.py <slug>` and then `python3 build.py`. They always carry the whole poem.
