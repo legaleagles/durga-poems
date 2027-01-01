@@ -6,6 +6,7 @@ DIMS = [("Imagery", "Does it show pictures, not just statements?"),
         ("Impact", "Does the ending land and stay with you?"),
         ("Originality", "Is the idea or angle fresh?")]
 R = {
+ "happy-new-year-2027": ((4, 4, 4, 3, 3), "Five elements, five ways to live, two lines each. “Always there” says the most with the least; the last line states its wish where a picture would stay longer."),
  "naivedyam": ((5, 5, 4, 5, 4), "The offering frame turns devotion into an indictment — each gift spoiled before it reaches God."),
  "republic-day": ((3, 5, 5, 5, 5), "Using article numbers as the poem’s skeleton is genuinely original; the last question reframes Independence itself."),
  "prashniste": ((4, 4, 5, 4, 4), "“కళ్లతో వింటారు… చెవులతో చూస్తారు” is the sharpest inversion in the collection."),

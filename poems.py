@@ -519,6 +519,26 @@ The only ones who grew fat on me
 were the men in between,
 counting much bigger coins.
 """),
+ dict(slug='happy-new-year-2027', lang='en', title='Happy New Year 2027', ded='Sphoorthi Oum', date='1 January 2027', img=['happy-new-year-2027'], text="""
+_Like the Earth,
+moving from darkness towards light,
+
+_Like the Water,
+finding its way around every stone,
+
+_Like the Air,
+that no cage can hold,
+
+_Like the Fire,
+turning every obstacle to ashes,
+
+_Like the Sky,
+always there,
+
+Let’s move
+with purpose and hope,
+empowering those in need.
+"""),
  dict(slug='we-the-people', lang='en', title='We, the People', date='26 November 2026 · Constitution Day', img=[], text="""
 Some walk tall because they know someone,
 who knows someone,

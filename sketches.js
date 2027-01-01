@@ -48,6 +48,25 @@ const SK = {
     /* what little purity remains, passed on */
     7: () => hands(d('M0 -20 V-44') + d('M0 -34 Q-14 -40 -18 -52 Q-4 -50 0 -38 Z', 1) + d('M0 -40 Q12 -48 18 -60 Q4 -58 0 -44 Z', 1))
   },
+  'happy-new-year-2027': {
+    /* Earth: one side in the dark, turning towards the sun */
+    0: () => circ(-18, -34, 26, 1) + `<path fill="var(--pen)" opacity=".7" d="M-18 -60 A26 26 0 0 0 -18 -8 Q-32 -34 -18 -60 Z"/>` + d('M-8 -50 q8 2 12 10 q-8 6 -14 0 z M-6 -28 q10 0 8 10 q-6 4 -10 0 z') +
+      d('M-44 -12 Q-18 14 10 -10 M10 -10 l-8 0 M10 -10 l-1 8') + circ(62, -46, 9) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i * Math.PI / 4; return d(`M${(62 + Math.cos(a) * 13).toFixed(1)} ${(-46 + Math.sin(a) * 13).toFixed(1)} L${(62 + Math.cos(a) * 19).toFixed(1)} ${(-46 + Math.sin(a) * 19).toFixed(1)}`); }).join(''),
+    /* Water: it parts around the stones and goes on */
+    1: () => [[-34, -30, 17, 11], [30, -18, 20, 12]].map(([x, y, a, b]) => wash(x, y, a, b, .3) + `<ellipse class="d" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`).join('') +
+      d('M-90 -32 Q-66 -32 -56 -42 Q-34 -54 -12 -40 Q6 -28 30 -38 Q52 -42 62 -28 Q72 -18 90 -20 M-90 -24 Q-64 -24 -52 -16 Q-34 -8 -14 -18 Q-2 -24 6 -14 Q16 0 34 0 Q54 0 64 -10 Q74 -14 90 -12 M-90 -42 Q-66 -42 -54 -52 Q-34 -64 -10 -50 Q8 -40 32 -48 Q56 -52 68 -36 Q76 -28 90 -30'),
+    /* Air: the cage is open and empty */
+    2: () => d('M-62 0 V-34 Q-62 -58 -40 -58 Q-18 -58 -18 -34 V0 Z M-51 0 V-54 M-40 0 V-58 M-29 0 V-54 M-62 -26 H-18 M-40 -58 V-66 M-66 0 H-14') + d('M-18 -30 L2 -38 V-8 L-18 -2 M-8 -34 V-5') +
+      d('M18 -36 Q26 -46 32 -36 Q38 -46 46 -36 M44 -56 Q51 -64 56 -56 Q61 -64 68 -56 M70 -40 Q75 -46 79 -40 Q83 -46 88 -40'),
+    /* Fire: what stood in the way is now ash */
+    3: () => ground(70) + d('M-46 0 V-30 H-22 V0 M-46 -15 H-22 M-34 -30 V-15', 0) + `<path fill="var(--pen)" opacity=".75" d="M2 0 Q-20 -18 -6 -38 Q-4 -28 2 -28 Q0 -48 14 -62 Q14 -44 24 -34 Q36 -16 18 0 Z"/><path fill="var(--card)" d="M8 0 Q-2 -12 10 -26 Q22 -12 14 0 Z"/>` +
+      d('M36 0 Q50 -12 66 0') + [[42, -16], [50, -24], [58, -14], [54, -38], [64, -30]].map(([x, y]) => `<circle fill="var(--pen)" opacity=".55" cx="${x}" cy="${y}" r="1.5"/>`).join(''),
+    /* Sky: over every roof, always */
+    4: () => ground(84) + d('M-86 -14 Q-60 -72 0 -72 Q60 -72 86 -14').replace('class="d"', 'class="d" opacity=".55"') + at(-34, 0, .8, K.house()) + at(0, 0, .8, K.tree()) + at(34, 0, .8, K.house()) +
+      d('M-46 -42 q2 -8 10 -6 q4 -8 12 -2 q8 0 6 8 Z M22 -48 q2 -7 9 -5 q4 -7 10 -2 q7 0 5 7 Z', 1),
+    /* one lamp lights the next */
+    5: () => ground(70) + [-34, 34].map(x => circ(x, -46, 6, 1) + d(`M${x - 11} 0 Q${x - 12} -36 ${x} -37 Q${x + 12} -36 ${x + 11} 0 Z`, 1)).join('') + d('M-26 -28 L-10 -24 M26 -28 L10 -24') + at(-7, -24, .5, K.diya()) + at(9, -24, .5, K.diya())
+  },
   'too-good': {
     /* the cheapest seeds */
     0: () => at(-12, 0, 1, d('M-20 0 V-46 H20 V0 Z', 1) + d('M-20 -38 H20') + tom(0, -20, 9, .5)) + tag(30, -46, 1) +

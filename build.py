@@ -9,7 +9,7 @@ NAME = "Durga Sankar Pedagopu"
 SHORT = "Durga Pedagopu"
 TE_NAME = "దుర్గ శంకర్ పెదగోపు"
 OUT = os.path.dirname(os.path.abspath(__file__))
-TODAY = "2026-12-27"
+TODAY = "2027-01-01"
 VOTES_API = "https://lawsticker-backend-494996217030.europe-west1.run.app/api/poem-votes"
 THUMB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.7 0 2.6 1.2 2.3 2.8L12.8 9H18a2 2 0 0 1 2 2.3l-1.2 6.8A2 2 0 0 1 16.8 20H7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
 SAMEAS = ["https://www.linkedin.com/in/durgapedagopu-pmp", "https://www.instagram.com/durgapedagopu/", "https://www.threads.com/@durgapedagopu"]
@@ -21,7 +21,7 @@ INK = {s: k for k, v in {
     "power": "prashniste andaru-rajulaite rahuvata-ketuvata accomplices vidyarthula-poratam fastag too-good",
     "law": "republic-day understand-the-constitution we-the-people",
     "self": "not-for-yourself eye repati-mana-kashtaniki future-the-biggest-fear chutney",
-    "earth": "i-must-be-god i-am-the-endless-ocean the-destroyers-song"}.items() for s in v.split()}
+    "earth": "i-must-be-god i-am-the-endless-ocean the-destroyers-song happy-new-year-2027"}.items() for s in v.split()}
 ink = lambda p: INK.get(p["slug"], "self")
 
 
